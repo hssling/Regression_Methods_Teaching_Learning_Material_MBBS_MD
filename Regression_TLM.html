@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regression Methods TLM - Interactive</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .method-section { margin-bottom: 50px; }
+        .data-table { max-height: 300px; overflow-y: auto; }
+        canvas { max-width: 100%; height: 400px; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Teaching Learning Material: Regression Methods Made Easy</h1>
+        <p class="text-center">Interactive guide with visualizations and interpretations for MBBS and PG students</p>
+
+        <div class="accordion" id="methodsAccordion">
+
+            <!-- Simple Linear Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#simpleLinear">
+                        1. Simple Linear Regression
+                    </button>
+                </h2>
+                <div id="simpleLinear" class="accordion-collapse collapse show">
+                    <div class="accordion-body">
+                        <p><strong>Concept:</strong> Models relationship between one continuous outcome (Y) and one predictor (X).</p>
+                        <p><strong>Working Principles:</strong> Y = β₀ + β₁X + ε</p>
+                        <p><strong>Interpretation:</strong> β₁ shows change in Y per unit X. R² indicates variance explained.</p>
+
+                        <h5>Dummy Dataset</h5>
+                        <div class="data-table">
+                            <table class="table table-striped">
+                                <thead><tr><th>Age</th><th>Blood Pressure</th></tr></thead>
+                                <tbody id="simpleLinearTable"></tbody>
+                            </table>
+                        </div>
+
+                        <h5>Visualization</h5>
+                        <canvas id="simpleLinearChart"></canvas>
+
+                        <h5>Interactive Question</h5>
+                        <p>If age increases by 10 years and slope is 2 mmHg/year, blood pressure increases by 20 mmHg.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multiple Linear Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#multipleLinear">
+                        2. Multiple Linear Regression
+                    </button>
+                </h2>
+                <div id="multipleLinear" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <p><strong>Concept:</strong> Extends simple linear to multiple predictors, controlling confounding.</p>
+                        <p><strong>Working Principles:</strong> Y = β₀ + β₁X₁ + β₂X₂ + ... + ε</p>
+                        <p><strong>Interpretation:</strong> Coefficients show effect holding others constant. Adjusted R² accounts for predictors.</p>
+
+                        <h5>Dummy Dataset</h5>
+                        <div class="data-table">
+                            <table class="table table-striped">
+                                <thead><tr><th>Age</th><th>Gender</th><th>Exercise_hours</th><th>BMI</th></tr></thead>
+                                <tbody id="multipleLinearTable"></tbody>
+                            </table>
+                        </div>
+
+                        <h5>Visualization: BMI vs Age by Gender</h5>
+                        <canvas id="multipleLinearChart"></canvas>
+
+                        <h5>Interactive Question</h5>
+                        <p>If adding gender reduces age coefficient, it indicates confounding by gender.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logistic Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#logistic">
+                        3. Logistic Regression
+                    </button>
+                </h2>
+                <div id="logistic" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <p><strong>Concept:</strong> Models binary outcome using odds ratio.</p>
+                        <p><strong>Working Principles:</strong> log(odds) = β₀ + β₁X</p>
+                        <p><strong>Interpretation:</strong> OR = exp(β₁) > 1 indicates increased odds.</p>
+
+                        <h5>Dummy Dataset</h5>
+                        <div class="data-table">
+                            <table class="table table-striped">
+                                <thead><tr><th>Smoking</th><th>Age</th><th>Disease</th></tr></thead>
+                                <tbody id="logisticTable"></tbody>
+                            </table>
+                        </div>
+
+                        <h5>Visualization: Probability of Disease</h5>
+                        <canvas id="logisticChart"></canvas>
+
+                        <h5>Interactive Question</h5>
+                        <p>OR=2 for smoking means smokers have 2 times higher odds of disease.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multinomial Logistic Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#multinomial">
+                        4. Multinomial Logistic Regression
+                    </button>
+                </h2>
+                <div id="multinomial" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <p><strong>Concept:</strong> For nominal outcomes with >2 categories.</p>
+                        <p><strong>Working Principles:</strong> Relative Risk Ratios vs reference category.</p>
+                        <p><strong>Interpretation:</strong> RRR > 1 indicates higher risk for that category.</p>
+
+                        <h5>Dummy Dataset</h5>
+                        <div class="data-table">
+                            <table class="table table-striped">
+                                <thead><tr><th>Age</th><th>Treatment</th><th>Response</th></tr></thead>
+                                <tbody id="multinomialTable"></tbody>
+                            </table>
+                        </div>
+
+                        <h5>Visualization: Response Distribution</h5>
+                        <canvas id="multinomialChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ordinal Logistic Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ordinal">
+                        5. Ordinal Logistic Regression
+                    </button>
+                </h2>
+                <div id="ordinal" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <p><strong>Concept:</strong> For ordered categorical outcomes.</p>
+                        <p><strong>Working Principles:</strong> Common OR across categories.</p>
+                        <p><strong>Interpretation:</strong> OR applies to cumulative probabilities.</p>
+
+                        <h5>Dummy Dataset</h5>
+                        <div class="data-table">
+                            <table class="table table-striped">
+                                <thead><tr><th>Age</th><th>Severity</th></tr></thead>
+                                <tbody id="ordinalTable"></tbody>
+                            </table>
+                        </div>
+
+                        <h5>Visualization: Severity Distribution</h5>
+                        <canvas id="ordinalChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poisson Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#poisson">
+                        6. Poisson Regression
+                    </button>
+                </h2>
+                <div id="poisson" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <p><strong>Concept:</strong> For count outcomes.</p>
+                        <p><strong>Working Principles:</strong> log(λ) = β₀ + β₁X</p>
+                        <p><strong>Interpretation:</strong> IRR = exp(β₁) > 1 indicates increased rate.</p>
+
+                        <h5>Dummy Dataset</h5>
+                        <div class="data-table">
+                            <table class="table table-striped">
+                                <thead><tr><th>Age</th><th>Events</th></tr></thead>
+                                <tbody id="poissonTable"></tbody>
+                            </table>
+                        </div>
+
+                        <h5>Visualization: Events vs Age</h5>
+                        <canvas id="poissonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Negative Binomial Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#negativeBinomial">
+                        7. Negative Binomial Regression
+                    </button>
+                </h2>
+                <div id="negativeBinomial" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <p><strong>Concept:</strong> Handles overdispersed counts.</p>
+                        <p><strong>Working Principles:</strong> Similar to Poisson with extra variance.</p>
+                        <p><strong>Interpretation:</strong> Similar to Poisson.</p>
+
+                        <h5>Dummy Dataset</h5>
+                        <div class="data-table">
+                            <table class="table table-striped">
+                                <thead><tr><th>Age</th><th>Events</th></tr></thead>
+                                <tbody id="negativeBinomialTable"></tbody>
+                            </table>
+                        </div>
+
+                        <h5>Visualization: Events vs Age</h5>
+                        <canvas id="negativeBinomialChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cox Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cox">
+                        8. Cox Regression
+                    </button>
+                </h2>
+                <div id="cox" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <p><strong>Concept:</strong> For time-to-event data.</p>
+                        <p><strong>Working Principles:</strong> h(t) = h₀(t) * exp(βX)</p>
+                        <p><strong>Interpretation:</strong> HR = exp(β) > 1 indicates increased hazard.</p>
+
+                        <h5>Dummy Dataset</h5>
+                        <div class="data-table">
+                            <table class="table table-striped">
+                                <thead><tr><th>Time</th><th>Status</th><th>Age</th></tr></thead>
+                                <tbody id="coxTable"></tbody>
+                            </table>
+                        </div>
+
+                        <h5>Visualization: Kaplan-Meier Curve</h5>
+                        <canvas id="coxChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mixed Models -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mixed">
+                        9. Mixed Models
+                    </button>
+                </h2>
+                <div id="mixed" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <p><strong>Concept:</strong> For clustered/longitudinal data.</p>
+                        <p><strong>Working Principles:</strong> Includes random effects.</p>
+                        <p><strong>Interpretation:</strong> Fixed effects similar to linear.</p>
+
+                        <h5>Dummy Dataset</h5>
+                        <div class="data-table">
+                            <table class="table table-striped">
+                                <thead><tr><th>Subject</th><th>Time</th><th>BMI</th></tr></thead>
+                                <tbody id="mixedTable"></tbody>
+                            </table>
+                        </div>
+
+                        <h5>Visualization: BMI Trajectories</h5>
+                        <canvas id="mixedChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GEE -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#gee">
+                        10. Generalized Estimating Equations (GEE)
+                    </button>
+                </h2>
+                <div id="gee" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <p><strong>Concept:</strong> For clustered binary/count data.</p>
+                        <p><strong>Working Principles:</strong> Uses working correlation structure.</p>
+                        <p><strong>Interpretation:</strong> Population-averaged OR/IRR.</p>
+
+                        <h5>Dummy Dataset</h5>
+                        <div class="data-table">
+                            <table class="table table-striped">
+                                <thead><tr><th>Cluster</th><th>Time</th><th>Outcome</th><th>Predictor</th></tr></thead>
+                                <tbody id="geeTable"></tbody>
+                            </table>
+                        </div>
+
+                        <h5>Visualization: Outcome Over Time by Cluster</h5>
+                        <canvas id="geeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Addressing Bias, Confounding, Interaction -->
+        <div class="accordion-item method-section">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#biasConfounding">
+                    Addressing Bias, Confounding, and Interaction
+                </button>
+            </h2>
+            <div id="biasConfounding" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <h4>Bias</h4>
+                    <p><strong>Definition:</strong> Systematic error leading to incorrect estimates.</p>
+                    <p><strong>Types:</strong> Selection bias (non-representative sample), Information bias (measurement error), Confounding bias.</p>
+                    <p><strong>Addressing:</strong> Randomization, blinding, standardized measurements, sensitivity analysis.</p>
+
+                    <h4>Confounding</h4>
+                    <p><strong>Definition:</strong> Third variable distorts the true association between exposure and outcome.</p>
+                    <p><strong>Example:</strong> Coffee → Heart Disease (apparent); Smoking is confounder.</p>
+                    <p><strong>Detection:</strong> Compare crude vs adjusted associations.</p>
+                    <p><strong>Addressing:</strong> Design (RRM: Randomization, Restriction, Matching) or Analysis (SSM: Stratification, Standardization, Multivariable regression).</p>
+
+                    <h5>Example Dataset: Coffee and Heart Disease with Smoking Confounder</h5>
+                    <div class="data-table">
+                        <table class="table table-striped">
+                            <thead><tr><th>Coffee</th><th>Smoking</th><th>Heart_Disease</th></tr></thead>
+                            <tbody id="confoundingTable"></tbody>
+                        </table>
+                    </div>
+
+                    <h5>Visualization: Association by Smoking Status</h5>
+                    <canvas id="confoundingChart"></canvas>
+
+                    <h5>R Code for Confounding Adjustment</h5>
+                    <pre><code>data <- read.csv("confounding_data.csv")
+# Crude OR
+crude <- glm(Heart_Disease ~ Coffee, family=binomial, data=data)
+exp(coef(crude))
+
+# Adjusted OR
+adjusted <- glm(Heart_Disease ~ Coffee + Smoking, family=binomial, data=data)
+exp(coef(adjusted))</code></pre>
+
+                    <h4>Interaction (Effect Modification)</h4>
+                    <p><strong>Definition:</strong> Effect of exposure on outcome differs by another variable.</p>
+                    <p><strong>Example:</strong> Smoking × Asbestos → Higher lung cancer risk.</p>
+                    <p><strong>Detection:</strong> Stratified analysis, product terms in regression.</p>
+                    <p><strong>Addressing:</strong> Report separately; do NOT eliminate.</p>
+
+                    <h5>Example Dataset: Smoking and Asbestos Interaction</h5>
+                    <div class="data-table">
+                        <table class="table table-striped">
+                            <thead><tr><th>Smoking</th><th>Asbestos</th><th>Lung_Cancer</th></tr></thead>
+                            <tbody id="interactionTable"></tbody>
+                        </table>
+                    </div>
+
+                    <h5>Visualization: Risk by Exposure Combination</h5>
+                    <canvas id="interactionChart"></canvas>
+
+                    <h5>R Code for Interaction Detection</h5>
+                    <pre><code>data <- read.csv("interaction_data.csv")
+# Main effects
+main <- glm(Lung_Cancer ~ Smoking + Asbestos, family=binomial, data=data)
+
+# With interaction
+interact <- glm(Lung_Cancer ~ Smoking * Asbestos, family=binomial, data=data)
+summary(interact)</code></pre>
+
+                    <h4>Key Difference</h4>
+                    <ul>
+                        <li><strong>Confounding:</strong> Bias → Must be removed</li>
+                        <li><strong>Interaction:</strong> Real effect difference → Must be reported</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h3>Model Building Tips</h3>
+            <ul>
+                <li>Start univariable → multivariable</li>
+                <li>Include clinically relevant predictors</li>
+                <li>Check multicollinearity (VIF < 10)</li>
+                <li>Validate fit (residuals, AUC, etc.)</li>
+            </ul>
+
+            <h3>Sample Size</h3>
+            <ul>
+                <li>≥10 events per predictor for logistic/Cox</li>
+                <li>Enough observations for linear</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Embedded datasets
+        const datasets = {
+            simpleLinear: [
+                { Age: 25, Blood_Pressure: 120 },
+                { Age: 30, Blood_Pressure: 125 },
+                { Age: 35, Blood_Pressure: 130 },
+                { Age: 40, Blood_Pressure: 135 },
+                { Age: 45, Blood_Pressure: 140 },
+                { Age: 50, Blood_Pressure: 145 },
+                { Age: 55, Blood_Pressure: 150 },
+                { Age: 60, Blood_Pressure: 155 }
+            ],
+            multipleLinear: [
+                { Age: 25, Gender: 0, Exercise_hours: 2, BMI: 22 },
+                { Age: 30, Gender: 1, Exercise_hours: 1, BMI: 24 },
+                { Age: 35, Gender: 0, Exercise_hours: 3, BMI: 21 },
+                { Age: 40, Gender: 1, Exercise_hours: 0, BMI: 26 },
+                { Age: 45, Gender: 0, Exercise_hours: 4, BMI: 20 }
+            ],
+            logistic: [
+                { Smoking: 0, Age: 25, Disease: 0 },
+                { Smoking: 1, Age: 30, Disease: 1 },
+                { Smoking: 0, Age: 35, Disease: 0 },
+                { Smoking: 1, Age: 40, Disease: 1 },
+                { Smoking: 1, Age: 45, Disease: 1 }
+            ],
+            multinomial: [
+                { Age: 25, Treatment: 0, Response: 0 },
+                { Age: 30, Treatment: 1, Response: 1 },
+                { Age: 35, Treatment: 0, Response: 0 },
+                { Age: 40, Treatment: 1, Response: 2 }
+            ],
+            ordinal: [
+                { Age: 25, Severity: 1 },
+                { Age: 30, Severity: 2 },
+                { Age: 35, Severity: 3 }
+            ],
+            poisson: [
+                { Age: 25, Events: 1 },
+                { Age: 30, Events: 2 },
+                { Age: 35, Events: 3 }
+            ],
+            negativeBinomial: [
+                { Age: 25, Events: 0 },
+                { Age: 30, Events: 5 },
+                { Age: 35, Events: 2 },
+                { Age: 40, Events: 10 },
+                { Age: 45, Events: 3 }
+            ],
+            cox: [
+                { Time: 10, Status: 1, Age: 25 },
+                { Time: 20, Status: 0, Age: 30 },
+                { Time: 30, Status: 1, Age: 35 }
+            ],
+            mixed: [
+                { Subject: 1, Time: 0, BMI: 22 },
+                { Subject: 1, Time: 1, BMI: 22.5 },
+                { Subject: 1, Time: 2, BMI: 23 },
+                { Subject: 2, Time: 0, BMI: 24 },
+                { Subject: 2, Time: 1, BMI: 24.2 },
+                { Subject: 2, Time: 2, BMI: 24.5 }
+            ],
+            gee: [
+                { Cluster: 1, Time: 1, Outcome: 0, Predictor: 25 },
+                { Cluster: 1, Time: 2, Outcome: 1, Predictor: 25 },
+                { Cluster: 1, Time: 3, Outcome: 0, Predictor: 25 },
+                { Cluster: 2, Time: 1, Outcome: 1, Predictor: 30 },
+                { Cluster: 2, Time: 2, Outcome: 0, Predictor: 30 },
+                { Cluster: 2, Time: 3, Outcome: 1, Predictor: 30 }
+            ],
+            confounding: [
+                { Coffee: 0, Smoking: 0, Heart_Disease: 0 },
+                { Coffee: 1, Smoking: 0, Heart_Disease: 0 },
+                { Coffee: 0, Smoking: 1, Heart_Disease: 1 },
+                { Coffee: 1, Smoking: 1, Heart_Disease: 1 },
+                { Coffee: 0, Smoking: 0, Heart_Disease: 0 },
+                { Coffee: 1, Smoking: 1, Heart_Disease: 1 }
+            ],
+            interaction: [
+                { Smoking: 0, Asbestos: 0, Lung_Cancer: 0 },
+                { Smoking: 1, Asbestos: 0, Lung_Cancer: 1 },
+                { Smoking: 0, Asbestos: 1, Lung_Cancer: 0 },
+                { Smoking: 1, Asbestos: 1, Lung_Cancer: 1 },
+                { Smoking: 0, Asbestos: 0, Lung_Cancer: 0 },
+                { Smoking: 1, Asbestos: 1, Lung_Cancer: 1 },
+                { Smoking: 1, Asbestos: 1, Lung_Cancer: 1 }
+            ]
+        };
+
+        // Populate tables
+        Object.keys(datasets).forEach(key => {
+            const tableId = key + 'Table';
+            const table = document.getElementById(tableId);
+            datasets[key].forEach(row => {
+                const tr = document.createElement('tr');
+                Object.values(row).forEach(val => {
+                    const td = document.createElement('td');
+                    td.textContent = val;
+                    tr.appendChild(td);
+                });
+                table.appendChild(tr);
+            });
+        });
+
+        // Simple Linear Regression Chart
+        const ctx1 = document.getElementById('simpleLinearChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Data Points',
+                    data: datasets.simpleLinear.map(d => ({ x: d.Age, y: d.Blood_Pressure })),
+                    backgroundColor: 'rgba(75, 192, 192, 1)'
+                }, {
+                    label: 'Regression Line',
+                    type: 'line',
+                    data: [
+                        { x: 20, y: 110 },
+                        { x: 65, y: 160 }
+                    ],
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    fill: false
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Age' } },
+                    y: { title: { display: true, text: 'Blood Pressure' } }
+                }
+            }
+        });
+
+        // Multiple Linear Regression Chart
+        const ctx2 = document.getElementById('multipleLinearChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Female',
+                    data: datasets.multipleLinear.filter(d => d.Gender === 0).map(d => ({ x: d.Age, y: d.BMI })),
+                    backgroundColor: 'rgba(255, 99, 132, 1)'
+                }, {
+                    label: 'Male',
+                    data: datasets.multipleLinear.filter(d => d.Gender === 1).map(d => ({ x: d.Age, y: d.BMI })),
+                    backgroundColor: 'rgba(54, 162, 235, 1)'
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Age' } },
+                    y: { title: { display: true, text: 'BMI' } }
+                }
+            }
+        });
+
+        // Logistic Regression Chart
+        const ctx3 = document.getElementById('logisticChart').getContext('2d');
+        const logisticData = datasets.logistic.map(d => ({ x: d.Age, y: d.Disease }));
+        new Chart(ctx3, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Disease Status',
+                    data: logisticData,
+                    backgroundColor: 'rgba(75, 192, 192, 1)'
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Age' } },
+                    y: { title: { display: true, text: 'Disease (0/1)' } }
+                }
+            }
+        });
+
+        // Multinomial Chart
+        const ctx4 = document.getElementById('multinomialChart').getContext('2d');
+        const responseCounts = [0, 0, 0];
+        datasets.multinomial.forEach(d => responseCounts[d.Response]++);
+        new Chart(ctx4, {
+            type: 'bar',
+            data: {
+                labels: ['Good', 'Fair', 'Poor'],
+                datasets: [{
+                    label: 'Count',
+                    data: responseCounts,
+                    backgroundColor: ['green', 'yellow', 'red']
+                }]
+            }
+        });
+
+        // Ordinal Chart
+        const ctx5 = document.getElementById('ordinalChart').getContext('2d');
+        const severityCounts = [0, 0, 0];
+        datasets.ordinal.forEach(d => severityCounts[d.Severity - 1]++);
+        new Chart(ctx5, {
+            type: 'bar',
+            data: {
+                labels: ['Mild', 'Moderate', 'Severe'],
+                datasets: [{
+                    label: 'Count',
+                    data: severityCounts,
+                    backgroundColor: ['lightgreen', 'orange', 'darkred']
+                }]
+            }
+        });
+
+        // Poisson Chart
+        const ctx6 = document.getElementById('poissonChart').getContext('2d');
+        new Chart(ctx6, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Events',
+                    data: datasets.poisson.map(d => ({ x: d.Age, y: d.Events })),
+                    backgroundColor: 'rgba(153, 102, 255, 1)'
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Age' } },
+                    y: { title: { display: true, text: 'Events' } }
+                }
+            }
+        });
+
+        // Negative Binomial Chart
+        const ctx7 = document.getElementById('negativeBinomialChart').getContext('2d');
+        new Chart(ctx7, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Events',
+                    data: datasets.negativeBinomial.map(d => ({ x: d.Age, y: d.Events })),
+                    backgroundColor: 'rgba(255, 159, 64, 1)'
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Age' } },
+                    y: { title: { display: true, text: 'Events' } }
+                }
+            }
+        });
+
+        // Cox Chart (Simplified KM-like)
+        const ctx8 = document.getElementById('coxChart').getContext('2d');
+        new Chart(ctx8, {
+            type: 'line',
+            data: {
+                labels: [0, 10, 20, 30, 40],
+                datasets: [{
+                    label: 'Survival Probability',
+                    data: [1, 0.8, 0.6, 0.4, 0.2],
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    fill: false
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Time' } },
+                    y: { title: { display: true, text: 'Survival Probability' } }
+                }
+            }
+        });
+
+        // Mixed Models Chart
+        const ctx9 = document.getElementById('mixedChart').getContext('2d');
+        const subject1 = datasets.mixed.filter(d => d.Subject === 1);
+        const subject2 = datasets.mixed.filter(d => d.Subject === 2);
+        new Chart(ctx9, {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Subject 1',
+                    data: subject1.map(d => ({ x: d.Time, y: d.BMI })),
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    fill: false
+                }, {
+                    label: 'Subject 2',
+                    data: subject2.map(d => ({ x: d.Time, y: d.BMI })),
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    fill: false
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Time' } },
+                    y: { title: { display: true, text: 'BMI' } }
+                }
+            }
+        });
+
+        // GEE Chart
+        const ctx10 = document.getElementById('geeChart').getContext('2d');
+        const cluster1 = datasets.gee.filter(d => d.Cluster === 1);
+        const cluster2 = datasets.gee.filter(d => d.Cluster === 2);
+        new Chart(ctx10, {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Cluster 1',
+                    data: cluster1.map(d => ({ x: d.Time, y: d.Outcome })),
+                    borderColor: 'rgba(255, 206, 86, 1)',
+                    fill: false
+                }, {
+                    label: 'Cluster 2',
+                    data: cluster2.map(d => ({ x: d.Time, y: d.Outcome })),
+                    borderColor: 'rgba(153, 102, 255, 1)',
+                    fill: false
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Time' } },
+                    y: { title: { display: true, text: 'Outcome' } }
+                }
+            }
+        });
+
+        // Confounding Chart
+        const ctx11 = document.getElementById('confoundingChart').getContext('2d');
+        const coffeeHD = datasets.confounding.reduce((acc, d) => {
+            const key = `Coffee ${d.Coffee}, Smoking ${d.Smoking}`;
+            acc[key] = (acc[key] || 0) + d.Heart_Disease;
+            return acc;
+        }, {});
+        new Chart(ctx11, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(coffeeHD),
+                datasets: [{
+                    label: 'Heart Disease Cases',
+                    data: Object.values(coffeeHD),
+                    backgroundColor: 'rgba(255, 99, 132, 0.6)'
+                }]
+            },
+            options: {
+                scales: {
+                    y: { title: { display: true, text: 'Count' } }
+                }
+            }
+        });
+
+        // Interaction Chart
+        const ctx12 = document.getElementById('interactionChart').getContext('2d');
+        const interactionCounts = {};
+        datasets.interaction.forEach(d => {
+            const key = `Smoking ${d.Smoking}, Asbestos ${d.Asbestos}`;
+            interactionCounts[key] = (interactionCounts[key] || 0) + d.Lung_Cancer;
+        });
+        new Chart(ctx12, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(interactionCounts),
+                datasets: [{
+                    label: 'Lung Cancer Cases',
+                    data: Object.values(interactionCounts),
+                    backgroundColor: ['lightblue', 'blue', 'lightcoral', 'red']
+                }]
+            },
+            options: {
+                scales: {
+                    y: { title: { display: true, text: 'Count' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

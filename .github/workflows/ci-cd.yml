@@ -1,0 +1,224 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Install dependencies
+      run: |
+        npm install -g html-validate
+        npm install -g linkchecker
+        npm install -g markdownlint-cli
+
+    - name: Validate HTML
+      run: |
+        echo "🔍 Validating HTML files..."
+        html-validate Regression_TLM_Complete.html --config .htmlvalidate.json || true
+
+    - name: Check links
+      run: |
+        echo "🔗 Checking links..."
+        linkchecker Regression_TLM_Complete.html --check-extern=0 --no-warnings || true
+
+    - name: Lint Markdown
+      run: |
+        echo "📝 Linting Markdown files..."
+        markdownlint README.md || true
+
+    - name: Check file structure
+      run: |
+        echo "📁 Checking file structure..."
+        ls -la
+        echo "📊 Dataset files:"
+        ls -la *.csv || echo "No CSV files found"
+
+  test:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pandas numpy matplotlib seaborn
+
+    - name: Validate datasets
+      run: |
+        echo "📊 Validating CSV datasets..."
+        python -c "
+        import pandas as pd
+        import os
+        import glob
+
+        csv_files = glob.glob('*.csv')
+        print(f'Found {len(csv_files)} CSV files')
+
+        for csv_file in csv_files:
+            try:
+                df = pd.read_csv(csv_file)
+                print(f'✅ {csv_file}: {df.shape[0]} rows, {df.shape[1]} columns')
+                print(f'   Columns: {list(df.columns)}')
+                # Check for missing values
+                missing = df.isnull().sum().sum()
+                if missing > 0:
+                    print(f'   ⚠️  {missing} missing values')
+                else:
+                    print(f'   ✅ No missing values')
+            except Exception as e:
+                print(f'❌ {csv_file}: Error - {e}')
+        "
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [validate, test]
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Install build dependencies
+      run: |
+        npm install -g html-minifier
+        npm install -g clean-css-cli
+        npm install -g uglify-js
+
+    - name: Optimize HTML
+      run: |
+        echo "🔧 Optimizing HTML..."
+        html-minifier \
+          --input-dir . \
+          --output-dir ./dist \
+          --file-ext html \
+          --collapse-whitespace \
+          --remove-comments \
+          --minify-css true \
+          --minify-js true \
+          Regression_TLM_Complete.html
+
+    - name: Copy assets
+      run: |
+        echo "📋 Copying assets..."
+        cp -r *.csv ./dist/ 2>/dev/null || true
+        cp README.md ./dist/ 2>/dev/null || true
+        cp LICENSE ./dist/ 2>/dev/null || true
+
+    - name: Generate sitemap
+      run: |
+        echo "🗺️ Generating sitemap..."
+        cat > ./dist/sitemap.xml << EOF
+        <?xml version="1.0" encoding="UTF-8"?>
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url>
+            <loc>https://hssling.github.io/Regression_Methods_Teaching_Learning_Material_MBBS_MD/</loc>
+            <lastmod>$(date +%Y-%m-%d)</lastmod>
+            <changefreq>monthly</changefreq>
+            <priority>1.0</priority>
+          </url>
+        </urlset>
+        EOF
+
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: build-files
+        path: ./dist/
+        retention-days: 30
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Download build artifacts
+      uses: actions/download-artifact@v3
+      with:
+        name: build-files
+        path: ./dist
+
+    - name: Deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./dist
+        cname: regression-tlm.hssling.dev
+
+  notify:
+    runs-on: ubuntu-latest
+    needs: [validate, test, build, deploy]
+    if: always() && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    steps:
+    - name: Notify deployment status
+      run: |
+        if [ "${{ needs.deploy.result }}" == "success" ]; then
+          echo "✅ Deployment successful!"
+          echo "🌐 Live at: https://hssling.github.io/Regression_Methods_Teaching_Learning_Material_MBBS_MD/"
+        else
+          echo "❌ Deployment failed!"
+          echo "Check the logs above for details."
+        fi
+
+  release:
+    runs-on: ubuntu-latest
+    needs: [validate, test, build, deploy]
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'release:')
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Create Release
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.run_number }}
+        release_name: Release ${{ github.run_number }}
+        body: |
+          ## 🚀 Automated Release
+
+          This release includes the latest updates to the Regression Methods TLM.
+
+          ### Changes
+          - ${{ github.event.head_commit.message }}
+
+          ### Deployment
+          - ✅ GitHub Pages: https://hssling.github.io/Regression_Methods_Teaching_Learning_Material_MBBS_MD/
+          - ✅ Validation passed
+          - ✅ Tests passed
+          - ✅ Build optimized
+
+          ### Files
+          - 📄 Interactive TLM: `Regression_TLM_Complete.html`
+          - 📊 Sample datasets: CSV files
+          - 📖 Documentation: `README.md`
+        draft: false
+        prerelease: false

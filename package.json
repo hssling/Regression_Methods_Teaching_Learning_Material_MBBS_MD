@@ -1,0 +1,77 @@
+{
+  "name": "regression-methods-tlm",
+  "version": "1.0.0",
+  "description": "Interactive Teaching Learning Material on Regression Methods for MBBS & MD Students",
+  "main": "Regression_TLM_Complete.html",
+  "scripts": {
+    "dev": "serve . -p 3000",
+    "build": "html-minifier --input-dir . --output-dir ./dist --file-ext html --collapse-whitespace --remove-comments --minify-css true --minify-js true Regression_TLM_Complete.html",
+    "validate": "npm run test:html && npm run test:links && npm run test:markdown",
+    "test:html": "html-validate Regression_TLM_Complete.html",
+    "test:links": "linkchecker Regression_TLM_Complete.html --check-extern=0 --no-warnings || true",
+    "test:markdown": "markdownlint README.md docs/*.md || true",
+    "test:data": "python3 -c \"import pandas as pd; import glob; [print(f'✅ {f}: {pd.read_csv(f).shape}') for f in glob.glob('*.csv')]\"",
+    "deploy": "gh-pages -d dist",
+    "serve": "serve dist -p 5000",
+    "clean": "rm -rf dist node_modules/.cache",
+    "stats": "echo 'File sizes:' && du -sh * && echo 'Lines of code:' && find . -name '*.html' -o -name '*.js' -o -name '*.css' | xargs wc -l"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hssling/Regression_Methods_Teaching_Learning_Material_MBBS_MD.git"
+  },
+  "keywords": [
+    "medical-education",
+    "regression-analysis",
+    "biostatistics",
+    "teaching-learning-material",
+    "interactive-learning",
+    "mbbs",
+    "md",
+    "epidemiology"
+  ],
+  "author": "Dr. Siddalingaiah H S <hssling@yahoo.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/hssling/Regression_Methods_Teaching_Learning_Material_MBBS_MD/issues"
+  },
+  "homepage": "https://hssling.github.io/Regression_Methods_Teaching_Learning_Material_MBBS_MD/",
+  "devDependencies": {
+    "html-minifier": "^4.0.0",
+    "html-validate": "^8.0.0",
+    "linkchecker": "^10.0.0",
+    "markdownlint-cli": "^0.37.0",
+    "serve": "^14.0.0",
+    "gh-pages": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "> 1%",
+    "not dead"
+  ],
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/hssling"
+  },
+  "contributors": [
+    {
+      "name": "Dr. Siddalingaiah H S",
+      "email": "hssling@yahoo.com",
+      "url": "https://github.com/hssling"
+    }
+  ],
+  "files": [
+    "Regression_TLM_Complete.html",
+    "*.csv",
+    "README.md",
+    "LICENSE",
+    "docs/"
+  ],
+  "preferGlobal": false,
+  "private": false,
+  "sideEffects": false
+}

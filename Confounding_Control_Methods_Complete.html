@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Guide to Confounding Control Methods</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .method-card { border: 2px solid #007bff; border-radius: 10px; padding: 20px; margin-bottom: 30px; background-color: #f8f9fa; }
+        .method-header { background-color: #007bff; color: white; padding: 10px; border-radius: 5px; margin-bottom: 15px; }
+        .requirements-box { background-color: #e3f2fd; border: 1px solid #2196f3; border-radius: 5px; padding: 15px; margin: 10px 0; }
+        .steps-list { counter-reset: step-counter; }
+        .steps-list li { counter-increment: step-counter; margin-bottom: 10px; }
+        .steps-list li::before { content: counter(step-counter) ". "; font-weight: bold; color: #007bff; }
+        .interpretation-highlight { background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 10px; margin: 10px 0; }
+        .comparison-table { font-size: 0.9em; }
+        .concept-box { background-color: #f0f8ff; border: 2px solid #4682b4; border-radius: 8px; padding: 15px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Complete Guide to Confounding Control Methods</h1>
+        <p class="text-center mb-5">Comprehensive Framework for Identifying, Measuring, and Controlling Confounding in Epidemiological Research</p>
+
+        <!-- Core Concepts -->
+        <div class="concept-box">
+            <h3>🔍 Core Concepts of Confounding</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Definition</h5>
+                    <p>Confounding occurs when the observed association between an exposure (E) and outcome (O) is distorted by a third variable (C) that is associated with both E and O but is not on the causal pathway.</p>
+
+                    <h5>Mathematical Framework</h5>
+                    <p><strong>Observed Association:</strong> P(O|E) ≠ P(O|E,C)</p>
+                    <p><strong>True Association:</strong> P(O|E,C) represents the causal effect</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Confounder Criteria</h5>
+                    <ol>
+                        <li>Associated with exposure (E → C)</li>
+                        <li>Associated with outcome (C → O)</li>
+                        <li>Not a consequence of exposure (E ≮ C)</li>
+                        <li>Not on causal pathway (E → O, not E → C → O)</li>
+                    </ol>
+
+                    <h5>Types of Confounding</h5>
+                    <ul>
+                        <li><strong>Positive:</strong> Inflates association</li>
+                        <li><strong>Negative:</strong> Deflates association</li>
+                        <li><strong>Complete:</strong> Creates spurious association</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Method Comparison Table -->
+        <h3 class="mt-5 mb-3">📊 Method Comparison Overview</h3>
+        <div class="table-responsive">
+            <table class="table table-bordered comparison-table">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Method</th>
+                        <th>Data Requirements</th>
+                        <th>Study Design</th>
+                        <th>Statistical Power</th>
+                        <th>Complexity</th>
+                        <th>Assumptions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Stratification</strong></td>
+                        <td>Categorical confounder</td>
+                        <td>All designs</td>
+                        <td>High</td>
+                        <td>Low</td>
+                        <td>No interaction</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Matching</strong></td>
+                        <td>Individual level data</td>
+                        <td>Cohort/Case-control</td>
+                        <td>Medium</td>
+                        <td>Medium</td>
+                        <td>Matching variables known</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Regression Adjustment</strong></td>
+                        <td>Continuous/categorical</td>
+                        <td>All designs</td>
+                        <td>High</td>
+                        <td>Low</td>
+                        <td>Correct model specification</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Propensity Scores</strong></td>
+                        <td>Large sample size</td>
+                        <td>Observational</td>
+                        <td>High</td>
+                        <td>High</td>
+                        <td>All confounders measured</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Restriction</strong></td>
+                        <td>Homogeneous subgroup</td>
+                        <td>All designs</td>
+                        <td>Low</td>
+                        <td>Low</td>
+                        <td>Confounder variation limited</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Detailed Methods -->
+        <div class="accordion" id="methodsAccordion">
+
+            <!-- Stratification -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#stratification">
+                        1. Stratification Method
+                    </button>
+                </h2>
+                <div id="stratification" class="accordion-collapse collapse show">
+                    <div class="accordion-body">
+                        <div class="method-card">
+                            <div class="method-header">
+                                <h4>🎯 Stratification: Complete Conceptual Framework</h4>
+                            </div>
+
+                            <h5>📋 Data and Study Requirements</h5>
+                            <div class="requirements-box">
+                                <strong>Required Data:</strong>
+                                <ul>
+                                    <li>Exposure variable (categorical or continuous)</li>
+                                    <li>Outcome variable (dichotomous or continuous)</li>
+                                    <li>Confounder variable (categorical preferred)</li>
+                                    <li>Cross-tabulated frequencies or individual-level data</li>
+                                </ul>
+                                <strong>Study Design:</strong> Cohort, Case-control, Cross-sectional, Experimental
+                                <br><strong>Sample Size:</strong> Adequate numbers in each stratum
+                            </div>
+
+                            <h5>🔧 Stratification Techniques</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Simple Stratification</h6>
+                                    <p>Divide population into mutually exclusive subgroups based on confounder levels.</p>
+                                    <ul>
+                                        <li>2-5 strata recommended</li>
+                                        <li>Equal stratum sizes preferred</li>
+                                        <li>Analysis within each stratum</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Mantel-Haenszel Method</h6>
+                                    <p>Weighted average of stratum-specific estimates.</p>
+                                    <ul>
+                                        <li>Controls for confounding</li>
+                                        <li>Provides pooled estimate</li>
+                                        <li>Tests for homogeneity</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5>⚙️ Step-by-Step Confounding Control Procedure</h5>
+                            <ol class="steps-list">
+                                <li><strong>Identify Confounder:</strong> Test association with both exposure and outcome</li>
+                                <li><strong>Choose Strata:</strong> Select appropriate confounder categories (2-5 levels)</li>
+                                <li><strong>Create Contingency Tables:</strong> One 2×2 table per stratum</li>
+                                <li><strong>Calculate Stratum Estimates:</strong> RR/OR/RD for each stratum</li>
+                                <li><strong>Test Homogeneity:</strong> Check if stratum estimates differ significantly</li>
+                                <li><strong>Pool Estimates:</strong> Use Mantel-Haenszel method for summary measure</li>
+                                <li><strong>Interpret Results:</strong> Compare crude vs adjusted estimates</li>
+                            </ol>
+
+                            <h5>📈 Mathematical Framework</h5>
+                            <div class="bg-light p-3 rounded">
+                                <p><strong>Mantel-Haenszel Odds Ratio:</strong></p>
+                                <p class="text-center">MH OR = Σ(a_i × d_i / n_i) / Σ(b_i × c_i / n_i)</p>
+                                <p><strong>Mantel-Haenszel Risk Ratio:</strong></p>
+                                <p class="text-center">MH RR = Σ(a_i × (c_i + d_i) / n_i) / Σ(c_i × (a_i + b_i) / n_i)</p>
+                                <p><strong>Where:</strong> i = stratum, a = exposed cases, b = exposed non-cases, c = unexposed cases, d = unexposed non-cases</p>
+                            </div>
+
+                            <h5>🎯 Interpretation Guidelines</h5>
+                            <div class="interpretation-highlight">
+                                <ul>
+                                    <li><strong>Homogeneous strata:</strong> Single MH estimate represents adjusted association</li>
+                                    <li><strong>Heterogeneous strata:</strong> Effect modification present; report stratum-specific estimates</li>
+                                    <li><strong>Confounding present:</strong> Crude estimate differs from MH estimate</li>
+                                    <li><strong>No confounding:</strong> Crude and adjusted estimates similar</li>
+                                </ul>
+                            </div>
+
+                            <h5>💻 Software Implementation</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>R Code:</h6>
+                                    <pre><code>library(epitools)
+# Create stratified tables
+strata <- list(
+  stratum1 = matrix(c(a1,b1,c1,d1),2,2),
+  stratum2 = matrix(c(a2,b2,c2,d2),2,2)
+)
+
+# Mantel-Haenszel analysis
+mh_result <- mantelhaen.test(strata)
+oddsratio(strata, method="mantel-haenszel")</code></pre>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>SPSS Steps:</h6>
+                                    <ol>
+                                        <li>Data > Aggregate > Break variables</li>
+                                        <li>Analyze > Descriptive > Crosstabs</li>
+                                        <li>Statistics > Risk > Mantel-Haenszel</li>
+                                        <li>Check Common Odds Ratio</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matching -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#matching">
+                        2. Matching Methods
+                    </button>
+                </h2>
+                <div id="matching" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-card">
+                            <div class="method-header">
+                                <h4>🎯 Matching: Complete Conceptual Framework</h4>
+                            </div>
+
+                            <h5>📋 Data and Study Requirements</h5>
+                            <div class="requirements-box">
+                                <strong>Required Data:</strong>
+                                <ul>
+                                    <li>Individual-level exposure and outcome data</li>
+                                    <li>Complete confounder information for all subjects</li>
+                                    <li>Matching variables measured before outcome</li>
+                                </ul>
+                                <strong>Study Design:</strong> Cohort, Case-control (preferred)
+                                <br><strong>Sample Size:</strong> Depends on matching ratio and rare outcomes
+                            </div>
+
+                            <h5>🔧 Types of Matching</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6>Individual Matching</h6>
+                                    <ul>
+                                        <li>1:1 or 1:m ratio</li>
+                                        <li>Exact or caliper matching</li>
+                                        <li>Requires large pool</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Frequency Matching</h6>
+                                    <ul>
+                                        <li>Match group distributions</li>
+                                        <li>Used in case-control studies</li>
+                                        <li>Easier to implement</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Propensity Score Matching</h6>
+                                    <ul>
+                                        <li>Match on PS instead of covariates</li>
+                                        <li>Handles multiple confounders</li>
+                                        <li>Requires large sample</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5>⚙️ Step-by-Step Confounding Control Procedure</h5>
+                            <ol class="steps-list">
+                                <li><strong>Select Matching Variables:</strong> Identify important confounders</li>
+                                <li><strong>Choose Matching Method:</strong> Exact, caliper, or propensity score</li>
+                                <li><strong>Define Matching Criteria:</strong> Set tolerance levels for continuous variables</li>
+                                <li><strong>Perform Matching:</strong> Pair exposed/unexposed subjects</li>
+                                <li><strong>Assess Match Quality:</strong> Check balance of confounders</li>
+                                <li><strong>Analyze Matched Data:</strong> Use appropriate statistical tests</li>
+                                <li><strong>Handle Unmatched Subjects:</strong> Consider inclusion/exclusion</li>
+                            </ol>
+
+                            <h5>📊 Analysis Methods for Matched Data</h5>
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead class="table-light">
+                                        <tr><th>Design</th><th>Analysis Method</th><th>Test Statistic</th><th>Example</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1:1 Matched Pairs</td>
+                                            <td>McNemar test</td>
+                                            <td>χ² test</td>
+                                            <td>Case-control pairs</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1:m Matched</td>
+                                            <td>Conditional logistic</td>
+                                            <td>Likelihood ratio</td>
+                                            <td>Cohort with controls</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Frequency Matched</td>
+                                            <td>Unconditional regression</td>
+                                            <td>Wald test</td>
+                                            <td>Large case-control</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h5>🎯 Interpretation Guidelines</h5>
+                            <div class="interpretation-highlight">
+                                <ul>
+                                    <li><strong>Successful matching:</strong> Confounders balanced between groups</li>
+                                    <li><strong>McNemar test:</strong> Tests discordant pairs only</li>
+                                    <li><strong>Conditional analysis:</strong> Accounts for matched design</li>
+                                    <li><strong>Loss of precision:</strong> May reduce statistical power</li>
+                                </ul>
+                            </div>
+
+                            <h5>💻 Software Implementation</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>R Code (Propensity Score Matching):</h6>
+                                    <pre><code>library(MatchIt)
+
+# Calculate propensity scores
+ps_model <- glm(Treatment ~ X1 + X2 + X3, 
+               family=binomial, data=data)
+
+# Perform matching
+match_obj <- matchit(Treatment ~ propensity_score, 
+                    data=data, method="nearest")
+
+# Extract matched data
+matched_data <- match.data(match_obj)
+
+# Check balance
+summary(match_obj)</code></pre>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>SPSS Steps:</h6>
+                                    <ol>
+                                        <li>Data > Select Cases > If condition</li>
+                                        <li>Analyze > Descriptive > Compare Means</li>
+                                        <li>Use paired t-test for matched pairs</li>
+                                        <li>Conditional logistic for 1:m matching</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Regression Adjustment -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#regression">
+                        3. Regression Adjustment
+                    </button>
+                </h2>
+                <div id="regression" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-card">
+                            <div class="method-header">
+                                <h4>🎯 Regression Adjustment: Complete Conceptual Framework</h4>
+                            </div>
+
+                            <h5>📋 Data and Study Requirements</h5>
+                            <div class="requirements-box">
+                                <strong>Required Data:</strong>
+                                <ul>
+                                    <li>Exposure variable (any scale)</li>
+                                    <li>Outcome variable (appropriate for regression type)</li>
+                                    <li>Confounder variables (continuous or categorical)</li>
+                                    <li>Complete data for all variables</li>
+                                </ul>
+                                <strong>Study Design:</strong> All designs (cross-sectional, cohort, case-control)
+                                <br><strong>Sample Size:</strong> 10 events per confounder variable (minimum)
+                            </div>
+
+                            <h5>🔧 Regression Models for Different Outcomes</h5>
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead class="table-light">
+                                        <tr><th>Outcome Type</th><th>Regression Model</th><th>Measure of Association</th><th>Example</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Continuous</td>
+                                            <td>Linear regression</td>
+                                            <td>β coefficient</td>
+                                            <td>Blood pressure</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dichotomous</td>
+                                            <td>Logistic regression</td>
+                                            <td>Odds ratio</td>
+                                            <td>Disease status</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Count/Time</td>
+                                            <td>Poisson/Cox regression</td>
+                                            <td>Rate ratio/HR</td>
+                                            <td>Hospital admissions</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ordinal</td>
+                                            <td>Ordinal logistic</td>
+                                            <td>OR per level</td>
+                                            <td>Disease severity</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h5>⚙️ Step-by-Step Confounding Control Procedure</h5>
+                            <ol class="steps-list">
+                                <li><strong>Specify Model:</strong> Choose appropriate regression type</li>
+                                <li><strong>Select Confounders:</strong> Include all known confounders</li>
+                                <li><strong>Check Assumptions:</strong> Linearity, multicollinearity, outliers</li>
+                                <li><strong>Fit Crude Model:</strong> Exposure only</li>
+                                <li><strong>Fit Adjusted Model:</strong> Exposure + confounders</li>
+                                <li><strong>Compare Estimates:</strong> Crude vs adjusted coefficients</li>
+                                <li><strong>Assess Confounding:</strong> Change in exposure coefficient</li>
+                            </ol>
+
+                            <h5>📈 Mathematical Framework</h5>
+                            <div class="bg-light p-3 rounded">
+                                <p><strong>General Model:</strong> E[Y|X] = β₀ + β₁X₁ + β₂X₂ + ... + βₖXₖ</p>
+                                <p><strong>Confounding Assessment:</strong></p>
+                                <ul>
+                                    <li>β₁(crude) ≠ β₁(adjusted) → Confounding present</li>
+                                    <li>|β₁(crude) - β₁(adjusted)| / β₁(crude) > 10% → Important confounding</li>
+                                </ul>
+                            </div>
+
+                            <h5>🎯 Interpretation Guidelines</h5>
+                            <div class="interpretation-highlight">
+                                <ul>
+                                    <li><strong>β coefficient:</strong> Change in outcome per unit change in exposure (adjusted)</li>
+                                    <li><strong>Confidence intervals:</strong> Precision of adjusted estimate</li>
+                                    <li><strong>R² change:</strong> Proportion of variance explained by confounders</li>
+                                    <li><strong>Model fit:</strong> AIC, deviance, Hosmer-Lemeshow test</li>
+                                </ul>
+                            </div>
+
+                            <h5>💻 Software Implementation</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>R Code (Logistic Regression):</h6>
+                                    <pre><code># Crude model
+crude <- glm(Outcome ~ Exposure, family=binomial)
+
+# Adjusted model
+adjusted <- glm(Outcome ~ Exposure + Confounder1 + Confounder2, 
+               family=binomial)
+
+# Compare coefficients
+summary(crude)
+summary(adjusted)
+
+# Calculate percentage change
+(crude$coefficients[2] - adjusted$coefficients[2]) / 
+ crude$coefficients[2] * 100</code></pre>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>SPSS Steps:</h6>
+                                    <ol>
+                                        <li>Analyze > Regression > Binary Logistic</li>
+                                        <li>Dependent: Outcome variable</li>
+                                        <li>Covariates: Exposure + confounders</li>
+                                        <li>Options > CI for exp(B)</li>
+                                        <li>Compare crude vs adjusted Exp(B)</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Propensity Scores -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#propensity">
+                        4. Propensity Score Methods
+                    </button>
+                </h2>
+                <div id="propensity" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-card">
+                            <div class="method-header">
+                                <h4>🎯 Propensity Score Methods: Complete Conceptual Framework</h4>
+                            </div>
+
+                            <h5>📋 Data and Study Requirements</h5>
+                            <div class="requirements-box">
+                                <strong>Required Data:</strong>
+                                <ul>
+                                    <li>All confounders measured</li>
+                                    <li>Treatment/exposure assignment</li>
+                                    <li>Outcome variable</li>
+                                    <li>Large sample size (n>500 preferred)</li>
+                                </ul>
+                                <strong>Study Design:</strong> Observational studies (RCT data can also use)
+                                <br><strong>Assumptions:</strong> All confounders measured, correct model specification
+                            </div>
+
+                            <h5>🔧 Propensity Score Applications</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Matching</h6>
+                                    <ul>
+                                        <li>1:1 or 1:k matching</li>
+                                        <li>Nearest neighbor or caliper</li>
+                                        <li>Reduces selection bias</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Stratification</h6>
+                                    <ul>
+                                        <li>5-10 PS quintiles</li>
+                                        <li>Weighted analysis</li>
+                                        <li>IPTW (inverse probability)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5>⚙️ Step-by-Step Confounding Control Procedure</h5>
+                            <ol class="steps-list">
+                                <li><strong>Identify Confounders:</strong> All variables associated with treatment and outcome</li>
+                                <li><strong>Estimate PS:</strong> Logistic regression: P(Treatment=1|X)</li>
+                                <li><strong>Check PS Distribution:</strong> Overlap between treatment groups</li>
+                                <li><strong>Choose Method:</strong> Matching, stratification, or weighting</li>
+                                <li><strong>Implement Method:</strong> Create matched/stratified/weighted sample</li>
+                                <li><strong>Assess Balance:</strong> Standardized mean differences <0.1</li>
+                                <li><strong>Analyze Outcome:</strong> In balanced sample</li>
+                            </ol>
+
+                            <h5>📊 Balance Assessment</h5>
+                            <div class="bg-light p-3 rounded">
+                                <p><strong>Standardized Mean Difference:</strong></p>
+                                <p class="text-center">SMD = (μ₁ - μ₂) / √((σ₁² + σ₂²)/2)</p>
+                                <p><strong>Interpretation:</strong></p>
+                                <ul>
+                                    <li>SMD < 0.1: Excellent balance</li>
+                                    <li>SMD 0.1-0.2: Good balance</li>
+                                    <li>SMD > 0.2: Poor balance</li>
+                                </ul>
+                            </div>
+
+                            <h5>🎯 Interpretation Guidelines</h5>
+                            <div class="interpretation-highlight">
+                                <ul>
+                                    <li><strong>PS distribution:</strong> Should overlap between groups</li>
+                                    <li><strong>Balance achieved:</strong> SMD < 0.1 for all covariates</li>
+                                    <li><strong>Effect estimate:</strong> Average treatment effect in matched sample</li>
+                                    <li><strong>Sensitivity analysis:</strong> Check robustness to unmeasured confounding</li>
+                                </ul>
+                            </div>
+
+                            <h5>💻 Software Implementation</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>R Code (PS Matching):</h6>
+                                    <pre><code>library(MatchIt)
+library(cobalt)
+
+# Estimate propensity scores
+ps_model <- glm(Treatment ~ X1 + X2 + X3 + X4, 
+               family=binomial, data=data)
+
+data$ps <- predict(ps_model, type="response")
+
+# Perform matching
+match_obj <- matchit(Treatment ~ ps, data=data,
+                    method="nearest", caliper=0.2)
+
+# Check balance
+love.plot(match_obj)
+bal.tab(match_obj)
+
+# Analyze matched data
+matched_data <- match.data(match_obj)
+lm(Outcome ~ Treatment, data=matched_data)</code></pre>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>SPSS Steps:</h6>
+                                    <ol>
+                                        <li>Analyze > Regression > Binary Logistic (for PS)</li>
+                                        <li>Save predicted probabilities</li>
+                                        <li>Use PS for matching/stratification</li>
+                                        <li>Data > Select Cases based on PS</li>
+                                        <li>Analyze matched subsample</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Restriction -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#restriction">
+                        5. Restriction Method
+                    </button>
+                </h2>
+                <div id="restriction" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-card">
+                            <div class="method-header">
+                                <h4>🎯 Restriction: Complete Conceptual Framework</h4>
+                            </div>
+
+                            <h5>📋 Data and Study Requirements</h5>
+                            <div class="requirements-box">
+                                <strong>Required Data:</strong>
+                                <ul>
+                                    <li>Confounder variable with defined categories</li>
+                                    <li>Ability to limit study to homogeneous subgroup</li>
+                                    <li>Exposure and outcome data within restricted group</li>
+                                </ul>
+                                <strong>Study Design:</strong> All designs (prospective or retrospective restriction)
+                                <br><strong>Limitations:</strong> Reduces generalizability, may introduce selection bias
+                            </div>
+
+                            <h5>🔧 Types of Restriction</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Study Design Restriction</h6>
+                                    <ul>
+                                        <li>Limit inclusion criteria</li>
+                                        <li>Homogeneous study population</li>
+                                        <li>Reduces confounding variation</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Analysis Restriction</h6>
+                                    <ul>
+                                        <li>Post-hoc subgroup analysis</li>
+                                        <li>Stratified analysis</li>
+                                        <li>Limits generalizability</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5>⚙️ Step-by-Step Confounding Control Procedure</h5>
+                            <ol class="steps-list">
+                                <li><strong>Identify Confounder:</strong> Variable causing substantial confounding</li>
+                                <li><strong>Define Restriction Criteria:</strong> Choose narrow category of confounder</li>
+                                <li><strong>Assess Impact:</strong> Check if restriction eliminates confounding</li>
+                                <li><strong>Apply Restriction:</strong> Limit analysis to defined subgroup</li>
+                                <li><strong>Analyze Restricted Sample:</strong> Standard epidemiological methods</li>
+                                <li><strong>Assess Trade-offs:</strong> Generalizability vs confounding control</li>
+                                <li><strong>Report Limitations:</strong> External validity considerations</li>
+                            </ol>
+
+                            <h5>🎯 Interpretation Guidelines</h5>
+                            <div class="interpretation-highlight">
+                                <ul>
+                                    <li><strong>Internal validity:</strong> Confounding controlled within restricted group</li>
+                                    <li><strong>External validity:</strong> Results apply only to restricted population</li>
+                                    <li><strong>Selection bias:</strong> May introduce if restriction related to outcome</li>
+                                    <li><strong>Efficiency:</strong> May reduce statistical power</li>
+                                </ul>
+                            </div>
+
+                            <h5>💻 Software Implementation</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>R Code:</h6>
+                                    <pre><code># Restriction analysis
+# Define restricted sample
+restricted_data <- subset(data, Age >= 40 & Age <= 60)
+
+# Compare crude vs restricted
+crude_model <- glm(Outcome ~ Exposure, data=data)
+restricted_model <- glm(Outcome ~ Exposure, data=restricted_data)
+
+# Check confounding reduction
+summary(crude_model)
+summary(restricted_model)</code></pre>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>SPSS Steps:</h6>
+                                    <ol>
+                                        <li>Data > Select Cases > If condition</li>
+                                        <li>Apply age/sex restriction criteria</li>
+                                        <li>Analyze > Descriptive Statistics</li>
+                                        <li>Compare restricted vs full sample</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Creator Credentials -->
+    <footer class="mt-5 py-4 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Teaching Learning Material (TLM)</h6>
+                    <p class="mb-0">Complete Guide to Confounding Control Methods</p>
+                    <p class="mb-0">Target Audience: MBBS and Postgraduate Students</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h6>Author</h6>
+                    <p class="mb-0"><strong>Dr Siddalingaiah H S</strong></p>
+                    <p class="mb-0">Professor, Community Medicine</p>
+                    <p class="mb-0">SIMS & RH, Tumkur</p>
+                    <p class="mb-0">📞 8941087719</p>
+                    <p class="mb-0">📧 hssling@yahoo.com</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <small class="text-muted">
+                        This comprehensive guide provides systematic approaches to confounding control in epidemiological research.
+                        Always consider study objectives, data availability, and assumptions when selecting methods.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

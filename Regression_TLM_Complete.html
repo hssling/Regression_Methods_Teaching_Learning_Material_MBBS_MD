@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Regression Methods TLM - Interactive Learning</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; }
+        .method-section { margin-bottom: 60px; border: 1px solid #e9ecef; border-radius: 10px; overflow: hidden; }
+        .method-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; }
+        .concept-box { background-color: #f8f9fa; border-left: 4px solid #007bff; padding: 15px; margin: 15px 0; }
+        .working-principles { background-color: #e3f2fd; border: 1px solid #2196f3; border-radius: 5px; padding: 15px; margin: 15px 0; }
+        .interpretation-highlight { background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 15px 0; }
+        .data-table { max-height: 350px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 5px; }
+        .software-tabs { margin-top: 20px; }
+        .step-guide { background-color: #f8f9fa; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .step-number { display: inline-block; width: 30px; height: 30px; background-color: #007bff; color: white; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 10px; font-weight: bold; }
+        canvas { max-width: 100%; height: 450px; border: 1px solid #ddd; border-radius: 5px; background-color: #fafafa; }
+        .interactive-question { background-color: #e8f5e8; border: 2px solid #4caf50; border-radius: 8px; padding: 15px; margin: 15px 0; }
+        .key-formula { background-color: #fff; border: 2px solid #2196f3; border-radius: 5px; padding: 10px; margin: 10px 0; font-family: 'Courier New', monospace; text-align: center; font-size: 1.1em; }
+        .alert-learning { background-color: #fff3cd; border-color: #ffeaa7; color: #856404; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-4" style="color: #2c3e50;">
+                    <i class="fas fa-chart-line"></i> Complete Regression Methods Teaching Learning Material
+                </h1>
+                <p class="text-center lead mb-5">Comprehensive interactive guide with advanced visualizations and step-by-step procedures for MBBS and PG students</p>
+
+                <div class="alert alert-info text-center mb-4" role="alert">
+                    <h6><i class="fas fa-user-graduate"></i> <strong>Author: Dr. Siddalingaiah H S</strong></h6>
+                    <small class="text-muted">Professor, Department of Community Medicine<br>
+                    SIMSRH, Tumkur<br>
+                    Phone: 8941087719 | Email: hssling@yahoo.com</small>
+                </div>
+
+                <div class="alert alert-learning alert-dismissible fade show" role="alert">
+                    <h5><i class="fas fa-lightbulb"></i> Learning Objectives</h5>
+                    <ul class="mb-0">
+                        <li>Understand concepts, assumptions, and applications of all major regression methods</li>
+                        <li>Interpret coefficients, odds ratios, rate ratios, and hazard ratios correctly</li>
+                        <li>Apply appropriate software tools (R, Stata, SPSS, Python, Excel, EpiInfo)</li>
+                        <li>Identify and handle confounding, interaction, and model diagnostics</li>
+                        <li>Choose the right regression method for different types of outcome variables</li>
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion" id="methodsAccordion">
+
+            <!-- Simple Linear Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#simpleLinear">
+                        <strong>1. Simple Linear Regression</strong> - Modeling Continuous Outcomes
+                    </button>
+                </h2>
+                <div id="simpleLinear" class="accordion-collapse collapse show">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-chart-line"></i> Simple Linear Regression: Y = β₀ + β₁X + ε</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="concept-box">
+                                    <h5><i class="fas fa-brain"></i> Concept</h5>
+                                    <p>Simple linear regression models the relationship between one continuous dependent variable (outcome) and one independent variable (predictor). It assumes a straight-line relationship between X and Y.</p>
+                                    <ul>
+                                        <li><strong>Use when:</strong> Continuous outcome, linear relationship expected</li>
+                                        <li><strong>Assumptions:</strong> Linearity, independence, homoscedasticity, normality of residuals</li>
+                                        <li><strong>Example:</strong> Blood pressure vs age, height vs weight</li>
+                                    </ul>
+                                </div>
+
+                                <div class="working-principles">
+                                    <h5><i class="fas fa-cogs"></i> Working Principles</h5>
+                                    <div class="key-formula">
+                                        <strong>Y = β₀ + β₁X + ε</strong>
+                                    </div>
+                                    <ul>
+                                        <li><strong>β₀ (Intercept):</strong> Expected Y when X = 0</li>
+                                        <li><strong>β₁ (Slope):</strong> Change in Y per unit increase in X</li>
+                                        <li><strong>ε (Error):</strong> Random variation not explained by model</li>
+                                        <li><strong>R²:</strong> Proportion of variance in Y explained by X</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="interpretation-highlight">
+                                    <h5><i class="fas fa-search"></i> Interpretation Guidelines</h5>
+                                    <ul>
+                                        <li><strong>β₁ > 0:</strong> Positive association (Y increases as X increases)</li>
+                                        <li><strong>β₁ < 0:</strong> Negative association (Y decreases as X increases)</li>
+                                        <li><strong>p-value < 0.05:</strong> Statistically significant relationship</li>
+                                        <li><strong>R² interpretation:</strong> 0.3 = weak, 0.5 = moderate, 0.7 = strong</li>
+                                        <li><strong>Confidence intervals:</strong> Range where true β₁ likely falls</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-guide">
+                                    <h5><i class="fas fa-list-check"></i> Step-by-Step Analysis</h5>
+                                    <div class="mb-2"><span class="step-number">1</span>Check assumptions (linearity, normality, homoscedasticity)</div>
+                                    <div class="mb-2"><span class="step-number">2</span>Fit model: Y ~ X</div>
+                                    <div class="mb-2"><span class="step-number">3</span>Examine coefficients and p-values</div>
+                                    <div class="mb-2"><span class="step-number">4</span>Check R² and residual plots</div>
+                                    <div class="mb-2"><span class="step-number">5</span>Interpret results in clinical context</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4"><i class="fas fa-table"></i> Example Dataset: Age and Blood Pressure (n=50)</h5>
+                        <div class="data-table">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr><th>ID</th><th>Age (years)</th><th>Blood Pressure (mmHg)</th></tr>
+                                </thead>
+                                <tbody id="simpleLinearTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-8">
+                                <h5><i class="fas fa-chart-scatter"></i> Scatter Plot with Regression Line</h5>
+                                <canvas id="simpleLinearChart"></canvas>
+                            </div>
+                            <div class="col-md-4">
+                                <h5><i class="fas fa-calculator"></i> Model Results</h5>
+                                <div class="bg-light p-3 rounded">
+                                    <p><strong>β₀ (Intercept):</strong> 85.23 mmHg</p>
+                                    <p><strong>β₁ (Slope):</strong> 1.25 mmHg/year</p>
+                                    <p><strong>R²:</strong> 0.51 (51% variance explained)</p>
+                                    <p><strong>p-value:</strong> < 0.001</p>
+                                    <p><strong>95% CI for β₁:</strong> 0.89 to 1.61</p>
+                                </div>
+
+                                <div class="interactive-question mt-3">
+                                    <h6><i class="fas fa-question-circle"></i> Interactive Question</h6>
+                                    <p>If age increases by 10 years, blood pressure increases by <strong>12.5 mmHg</strong> (10 × 1.25).</p>
+                                    <p>The relationship is <strong>statistically significant</strong> and explains <strong>moderate</strong> amount of variance.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="software-tabs mt-4">
+                            <h5><i class="fas fa-code"></i> Software Implementation</h5>
+                            <ul class="nav nav-tabs" id="softwareTab1" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="r-tab1" data-bs-toggle="tab" data-bs-target="#r1" type="button">R</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="stata-tab1" data-bs-toggle="tab" data-bs-target="#stata1" type="button">Stata</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="spss-tab1" data-bs-toggle="tab" data-bs-target="#spss1" type="button">SPSS</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="python-tab1" data-bs-toggle="tab" data-bs-target="#python1" type="button">Python</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="softwareTabContent1">
+                                <div class="tab-pane fade show active" id="r1" role="tabpanel">
+                                    <pre><code># Load data
+data <- read.csv("simple_linear_data.csv")
+
+# Fit model
+model <- lm(Blood_Pressure ~ Age, data = data)
+
+# Summary
+summary(model)
+
+# Plot
+plot(data$Age, data$Blood_Pressure)
+abline(model, col="red")
+
+# Check assumptions
+par(mfrow=c(2,2))
+plot(model)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="stata1" role="tabpanel">
+                                    <pre><code>// Load data
+use simple_linear_data.dta
+
+// Fit model
+regress blood_pressure age
+
+// Plot
+twoway (scatter blood_pressure age) (lfit blood_pressure age)
+
+// Check assumptions
+predict residuals, residuals
+qnorm residuals
+plot residuals age</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="spss1" role="tabpanel">
+                                    <pre><code>/* Import data */
+GET FILE='simple_linear_data.sav'.
+
+/* Linear regression */
+REGRESSION
+  /DEPENDENT blood_pressure
+  /METHOD=ENTER age
+  /SAVE RESID.
+
+/* Scatter plot */
+GRAPH
+  /SCATTERPLOT(BIVAR)=age WITH blood_pressure
+  /MISSING=LISTWISE.</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="python1" role="tabpanel">
+                                    <pre><code>import pandas as pd
+import statsmodels.api as sm
+import matplotlib.pyplot as plt
+
+# Load data
+data = pd.read_csv('simple_linear_data.csv')
+
+# Fit model
+X = sm.add_constant(data['Age'])
+model = sm.OLS(data['Blood_Pressure'], X).fit()
+
+# Summary
+print(model.summary())
+
+# Plot
+plt.scatter(data['Age'], data['Blood_Pressure'])
+plt.plot(data['Age'], model.predict(X), color='red')
+plt.show()</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multiple Linear Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#multipleLinear">
+                        <strong>2. Multiple Linear Regression</strong> - Controlling for Confounders
+                    </button>
+                </h2>
+                <div id="multipleLinear" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-layer-group"></i> Multiple Linear Regression: Y = β₀ + β₁X₁ + β₂X₂ + ... + βₖXₖ + ε</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="concept-box">
+                                    <h5><i class="fas fa-brain"></i> Concept</h5>
+                                    <p>Multiple linear regression extends simple linear regression to include multiple predictors. Each coefficient represents the effect of that predictor holding all other predictors constant.</p>
+                                    <ul>
+                                        <li><strong>Use when:</strong> Multiple predictors, need to control confounding</li>
+                                        <li><strong>Assumptions:</strong> Same as simple linear + no multicollinearity</li>
+                                        <li><strong>Example:</strong> BMI prediction with age, gender, exercise</li>
+                                    </ul>
+                                </div>
+
+                                <div class="working-principles">
+                                    <h5><i class="fas fa-cogs"></i> Working Principles</h5>
+                                    <div class="key-formula">
+                                        <strong>Y = β₀ + β₁X₁ + β₂X₂ + β₃X₃ + ε</strong>
+                                    </div>
+                                    <ul>
+                                        <li><strong>Partial regression coefficients:</strong> Effect of X₁ controlling for X₂, X₃</li>
+                                        <li><strong>Adjusted R²:</strong> Variance explained by all predictors</li>
+                                        <li><strong>F-test:</strong> Tests if model explains significant variance</li>
+                                        <li><strong>VIF:</strong> Variance Inflation Factor (multicollinearity check)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="interpretation-highlight">
+                                    <h5><i class="fas fa-search"></i> Interpretation Guidelines</h5>
+                                    <ul>
+                                        <li><strong>β coefficients:</strong> Change in Y per unit X, holding others constant</li>
+                                        <li><strong>Statistical significance:</strong> Individual predictor importance</li>
+                                        <li><strong>Model significance:</strong> F-test for overall model</li>
+                                        <li><strong>Multicollinearity:</strong> VIF > 10 indicates problem</li>
+                                        <li><strong>Adjusted R²:</strong> Penalizes for adding predictors</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-guide">
+                                    <h5><i class="fas fa-list-check"></i> Step-by-Step Analysis</h5>
+                                    <div class="mb-2"><span class="step-number">1</span>Check correlations between predictors (multicollinearity)</div>
+                                    <div class="mb-2"><span class="step-number">2</span>Fit full model with all predictors</div>
+                                    <div class="mb-2"><span class="step-number">3</span>Check VIF for multicollinearity</div>
+                                    <div class="mb-2"><span class="step-number">4</span>Examine individual coefficients and p-values</div>
+                                    <div class="mb-2"><span class="step-number">5</span>Compare adjusted vs unadjusted coefficients</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4"><i class="fas fa-table"></i> Example Dataset: BMI Prediction (n=100)</h5>
+                        <div class="data-table">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr><th>ID</th><th>Age</th><th>Gender</th><th>Exercise (hrs/week)</th><th>BMI</th></tr>
+                                </thead>
+                                <tbody id="multipleLinearTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-8">
+                                <h5><i class="fas fa-chart-scatter"></i> BMI vs Age by Gender</h5>
+                                <canvas id="multipleLinearChart"></canvas>
+                            </div>
+                            <div class="col-md-4">
+                                <h5><i class="fas fa-calculator"></i> Model Results</h5>
+                                <div class="bg-light p-3 rounded">
+                                    <p><strong>β₀ (Intercept):</strong> 18.45</p>
+                                    <p><strong>β₁ (Age):</strong> 0.15 (p<0.001)</p>
+                                    <p><strong>β₂ (Gender):</strong> 2.85 (p=0.002)</p>
+                                    <p><strong>β₃ (Exercise):</strong> -0.45 (p<0.001)</p>
+                                    <p><strong>Adjusted R²:</strong> 0.62</p>
+                                    <p><strong>F-test:</strong> p<0.001</p>
+                                </div>
+
+                                <div class="interactive-question mt-3">
+                                    <h6><i class="fas fa-question-circle"></i> Interactive Question</h6>
+                                    <p>Males have <strong>2.85 higher BMI</strong> than females, holding age and exercise constant.</p>
+                                    <p>Each hour of exercise reduces BMI by <strong>0.45 units</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="software-tabs mt-4">
+                            <h5><i class="fas fa-code"></i> Software Implementation</h5>
+                            <ul class="nav nav-tabs" id="softwareTab2" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="r-tab2" data-bs-toggle="tab" data-bs-target="#r2" type="button">R</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="stata-tab2" data-bs-toggle="tab" data-bs-target="#stata2" type="button">Stata</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="spss-tab2" data-bs-toggle="tab" data-bs-target="#spss2" type="button">SPSS</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="softwareTabContent2">
+                                <div class="tab-pane fade show active" id="r2" role="tabpanel">
+                                    <pre><code># Load data
+data <- read.csv("multiple_linear_data.csv")
+
+# Fit model
+model <- lm(BMI ~ Age + Gender + Exercise_hours, data=data)
+
+# Summary
+summary(model)
+
+# Check multicollinearity
+library(car)
+vif(model)
+
+# Plot residuals
+par(mfrow=c(2,2))
+plot(model)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="stata2" role="tabpanel">
+                                    <pre><code>// Load data
+use multiple_linear_data.dta
+
+// Fit model
+regress bmi age i.gender exercise_hours
+
+// Check VIF
+estat vif
+
+// Plot residuals
+predict residuals, residuals
+qnorm residuals</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="spss2" role="tabpanel">
+                                    <pre><code>/* Import data */
+GET FILE='multiple_linear_data.sav'.
+
+/* Multiple regression */
+REGRESSION
+  /DEPENDENT bmi
+  /METHOD=ENTER age gender exercise_hours
+  /STATISTICS=COLLIN TOL
+  /SAVE RESID.</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logistic Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#logistic">
+                        <strong>3. Logistic Regression</strong> - Binary Outcomes
+                    </button>
+                </h2>
+                <div id="logistic" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-balance-scale"></i> Logistic Regression: log(odds) = β₀ + β₁X</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="concept-box">
+                                    <h5><i class="fas fa-brain"></i> Concept</h5>
+                                    <p>Logistic regression models the probability of a binary outcome using the logistic function. It transforms the linear predictor into a probability between 0 and 1.</p>
+                                    <ul>
+                                        <li><strong>Use when:</strong> Binary outcome (disease/no disease)</li>
+                                        <li><strong>Link function:</strong> Logit (log odds)</li>
+                                        <li><strong>Example:</strong> Heart disease prediction</li>
+                                    </ul>
+                                </div>
+
+                                <div class="working-principles">
+                                    <h5><i class="fas fa-cogs"></i> Working Principles</h5>
+                                    <div class="key-formula">
+                                        <strong>log(odds) = β₀ + β₁X</strong><br>
+                                        <strong>Probability = 1 / (1 + e^(-(β₀ + β₁X)))</strong>
+                                    </div>
+                                    <ul>
+                                        <li><strong>Odds Ratio (OR):</strong> exp(β₁) - multiplicative change in odds</li>
+                                        <li><strong>Probability:</strong> S-shaped curve from 0 to 1</li>
+                                        <li><strong>AUC:</strong> Area under ROC curve (discrimination)</li>
+                                        <li><strong>Hosmer-Lemeshow:</strong> Goodness of fit test</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="interpretation-highlight">
+                                    <h5><i class="fas fa-search"></i> Interpretation Guidelines</h5>
+                                    <ul>
+                                        <li><strong>OR > 1:</strong> Increased odds of outcome</li>
+                                        <li><strong>OR < 1:</strong> Decreased odds of outcome</li>
+                                        <li><strong>OR = 1:</strong> No association</li>
+                                        <li><strong>Confidence intervals:</strong> Include 1? Not significant</li>
+                                        <li><strong>Clinical significance:</strong> Consider baseline risk</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-guide">
+                                    <h5><i class="fas fa-list-check"></i> Step-by-Step Analysis</h5>
+                                    <div class="mb-2"><span class="step-number">1</span>Ensure outcome is binary (0/1)</div>
+                                    <div class="mb-2"><span class="step-number">2</span>Check for separation (complete/quasi-complete)</div>
+                                    <div class="mb-2"><span class="step-number">3</span>Fit model and examine coefficients</div>
+                                    <div class="mb-2"><span class="step-number">4</span>Calculate odds ratios: exp(β)</div>
+                                    <div class="mb-2"><span class="step-number">5</span>Assess model fit (AUC, Hosmer-Lemeshow)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4"><i class="fas fa-table"></i> Example Dataset: Heart Disease Prediction (n=200)</h5>
+                        <div class="data-table">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr><th>ID</th><th>Age</th><th>Smoking</th><th>Cholesterol</th><th>Heart Disease</th></tr>
+                                </thead>
+                                <tbody id="logisticTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-chart-line"></i> Probability Curve</h5>
+                                <canvas id="logisticChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-calculator"></i> Model Results</h5>
+                                <div class="bg-light p-3 rounded">
+                                    <p><strong>β₀ (Intercept):</strong> -4.23</p>
+                                    <p><strong>β₁ (Age):</strong> 0.05, OR=1.05 (p<0.001)</p>
+                                    <p><strong>β₂ (Smoking):</strong> 1.25, OR=3.49 (p<0.001)</p>
+                                    <p><strong>β₃ (Cholesterol):</strong> 0.02, OR=1.02 (p<0.001)</p>
+                                    <p><strong>AUC:</strong> 0.82 (Good discrimination)</p>
+                                    <p><strong>Hosmer-Lemeshow:</strong> p=0.45 (Good fit)</p>
+                                </div>
+
+                                <div class="interactive-question mt-3">
+                                    <h6><i class="fas fa-question-circle"></i> Interactive Question</h6>
+                                    <p>Smokers have <strong>3.49 times higher odds</strong> of heart disease than non-smokers.</p>
+                                    <p>The model has <strong>good discriminatory ability</strong> (AUC=0.82).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="software-tabs mt-4">
+                            <h5><i class="fas fa-code"></i> Software Implementation</h5>
+                            <ul class="nav nav-tabs" id="softwareTab3" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="r-tab3" data-bs-toggle="tab" data-bs-target="#r3" type="button">R</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="stata-tab3" data-bs-toggle="tab" data-bs-target="#stata3" type="button">Stata</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="spss-tab3" data-bs-toggle="tab" data-bs-target="#spss3" type="button">SPSS</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="softwareTabContent3">
+                                <div class="tab-pane fade show active" id="r3" role="tabpanel">
+                                    <pre><code># Load data
+data <- read.csv("logistic_data.csv")
+
+# Fit model
+model <- glm(Heart_Disease ~ Age + Smoking + Cholesterol,
+             family=binomial, data=data)
+
+# Summary
+summary(model)
+
+# Odds ratios
+exp(coef(model))
+
+# ROC curve
+library(pROC)
+roc_obj <- roc(data$Heart_Disease, predict(model, type="response"))
+plot(roc_obj)
+auc(roc_obj)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="stata3" role="tabpanel">
+                                    <pre><code>// Load data
+use logistic_data.dta
+
+// Fit model
+logit heart_disease age smoking cholesterol
+
+// Odds ratios
+logit, or
+
+// ROC curve
+lroc
+
+// Goodness of fit
+estat gof</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="spss3" role="tabpanel">
+                                    <pre><code>/* Import data */
+GET FILE='logistic_data.sav'.
+
+/* Logistic regression */
+LOGISTIC REGRESSION VARIABLES heart_disease
+  /METHOD=ENTER age smoking cholesterol
+  /SAVE=PROB
+  /PRINT=CI(95).
+
+/* ROC curve */
+ROC PROB WITH heart_disease
+  /PLOT=CURVE
+  /PRINT=SE.</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multinomial Logistic Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#multinomial">
+                        <strong>4. Multinomial Logistic Regression</strong> - Nominal Categorical Outcomes
+                    </button>
+                </h2>
+                <div id="multinomial" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-sitemap"></i> Multinomial Logistic Regression: Multiple Categories</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="concept-box">
+                                    <h5><i class="fas fa-brain"></i> Concept</h5>
+                                    <p>Multinomial logistic regression extends binary logistic regression to handle outcomes with more than two unordered categories. It compares each category to a reference category.</p>
+                                    <ul>
+                                        <li><strong>Use when:</strong> Nominal outcome with >2 categories</li>
+                                        <li><strong>Reference category:</strong> Usually the most frequent or baseline</li>
+                                        <li><strong>Example:</strong> Treatment response (Good/Fair/Poor)</li>
+                                    </ul>
+                                </div>
+
+                                <div class="working-principles">
+                                    <h5><i class="fas fa-cogs"></i> Working Principles</h5>
+                                    <div class="key-formula">
+                                        <strong>log(P(Y=k)/P(Y=ref)) = β₀k + β₁k X</strong>
+                                    </div>
+                                    <ul>
+                                        <li><strong>Relative Risk Ratios (RRR):</strong> exp(β) for each category vs reference</li>
+                                        <li><strong>Separate equations:</strong> One for each category except reference</li>
+                                        <li><strong>Independence of irrelevant alternatives (IIA):</strong> Key assumption</li>
+                                        <li><strong>Pseudo R²:</strong> McFadden's R² for model fit</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="interpretation-highlight">
+                                    <h5><i class="fas fa-search"></i> Interpretation Guidelines</h5>
+                                    <ul>
+                                        <li><strong>RRR > 1:</strong> Higher risk for that category vs reference</li>
+                                        <li><strong>RRR < 1:</strong> Lower risk for that category vs reference</li>
+                                        <li><strong>Category-specific:</strong> Each RRR applies to one category only</li>
+                                        <li><strong>Confidence intervals:</strong> Include 1? Not significant</li>
+                                        <li><strong>Clinical relevance:</strong> Consider absolute risks</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-guide">
+                                    <h5><i class="fas fa-list-check"></i> Step-by-Step Analysis</h5>
+                                    <div class="mb-2"><span class="step-number">1</span>Choose reference category (usually most common)</div>
+                                    <div class="mb-2"><span class="step-number">2</span>Ensure categories are mutually exclusive</div>
+                                    <div class="mb-2"><span class="step-number">3</span>Fit multinomial model</div>
+                                    <div class="mb-2"><span class="step-number">4</span>Calculate RRR: exp(β) for each category</div>
+                                    <div class="mb-2"><span class="step-number">5</span>Test IIA assumption</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4"><i class="fas fa-table"></i> Example Dataset: Treatment Response (n=150)</h5>
+                        <div class="data-table">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr><th>ID</th><th>Age</th><th>Treatment</th><th>Response</th></tr>
+                                </thead>
+                                <tbody id="multinomialTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-chart-bar"></i> Response Distribution</h5>
+                                <canvas id="multinomialChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-calculator"></i> Model Results (vs Good Response)</h5>
+                                <div class="bg-light p-3 rounded">
+                                    <p><strong>Fair Response:</strong></p>
+                                    <p>β(Treatment) = 0.85, RRR=2.34 (p=0.02)</p>
+                                    <p><strong>Poor Response:</strong></p>
+                                    <p>β(Treatment) = 1.45, RRR=4.26 (p<0.001)</p>
+                                    <p><strong>Model Fit:</strong> Likelihood ratio χ²=45.2 (p<0.001)</p>
+                                    <p><strong>McFadden's R²:</strong> 0.18</p>
+                                </div>
+
+                                <div class="interactive-question mt-3">
+                                    <h6><i class="fas fa-question-circle"></i> Interactive Question</h6>
+                                    <p>Treatment increases risk of <strong>poor response by 4.26 times</strong> compared to good response.</p>
+                                    <p>The model shows <strong>significant differences</strong> in treatment effects across response categories.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="software-tabs mt-4">
+                            <h5><i class="fas fa-code"></i> Software Implementation</h5>
+                            <ul class="nav nav-tabs" id="softwareTab4" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="r-tab4" data-bs-toggle="tab" data-bs-target="#r4" type="button">R</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="stata-tab4" data-bs-toggle="tab" data-bs-target="#stata4" type="button">Stata</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="spss-tab4" data-bs-toggle="tab" data-bs-target="#spss4" type="button">SPSS</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="softwareTabContent4">
+                                <div class="tab-pane fade show active" id="r4" role="tabpanel">
+                                    <pre><code># Load required package
+library(nnet)
+
+# Load data
+data <- read.csv("multinomial_data.csv")
+data$Response <- as.factor(data$Response)
+
+# Fit multinomial model
+model <- multinom(Response ~ Age + Treatment, data=data)
+
+# Summary
+summary(model)
+
+# Relative risk ratios
+exp(coef(model))
+
+# Predicted probabilities
+predict(model, type="probs")</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="stata4" role="tabpanel">
+                                    <pre><code>// Load data
+use multinomial_data.dta
+
+// Fit multinomial model
+mlogit response age treatment, base(1)
+
+// Relative risk ratios
+mlogit, rrr
+
+// Predicted probabilities
+predict p1 p2 p3
+
+// Test IIA
+mlogtest, iia</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="spss4" role="tabpanel">
+                                    <pre><code>/* Import data */
+GET FILE='multinomial_data.sav'.
+
+/* Multinomial logistic regression */
+NOMREG response (BASE=FIRST ORDER=ASCENDING)
+  /MODEL=age treatment
+  /PRINT=PARAMETER SUMMARY LRT
+  /SAVE=PROB.</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ordinal Logistic Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ordinal">
+                        <strong>5. Ordinal Logistic Regression</strong> - Ordered Categorical Outcomes
+                    </button>
+                </h2>
+                <div id="ordinal" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-sort-amount-up"></i> Ordinal Logistic Regression: Ordered Categories</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="concept-box">
+                                    <h5><i class="fas fa-brain"></i> Concept</h5>
+                                    <p>Ordinal logistic regression is used for ordered categorical outcomes. It assumes proportional odds - the effect of predictors is constant across all cumulative logits.</p>
+                                    <ul>
+                                        <li><strong>Use when:</strong> Ordinal outcome (Mild/Moderate/Severe)</li>
+                                        <li><strong>Proportional odds:</strong> Same effect across all thresholds</li>
+                                        <li><strong>Example:</strong> Disease severity, pain levels</li>
+                                    </ul>
+                                </div>
+
+                                <div class="working-principles">
+                                    <h5><i class="fas fa-cogs"></i> Working Principles</h5>
+                                    <div class="key-formula">
+                                        <strong>log(P(Y≤k)/P(Y>k)) = αk - βX</strong>
+                                    </div>
+                                    <ul>
+                                        <li><strong>Cumulative odds:</strong> Probability of being at or below category k</li>
+                                        <li><strong>Common slope (β):</strong> Same effect for all thresholds</li>
+                                        <li><strong>Thresholds (αk):</strong> Category cut-points</li>
+                                        <li><strong>OR interpretation:</strong> Applies to all cumulative probabilities</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="interpretation-highlight">
+                                    <h5><i class="fas fa-search"></i> Interpretation Guidelines</h5>
+                                    <ul>
+                                        <li><strong>OR > 1:</strong> Higher odds of being in higher category</li>
+                                        <li><strong>OR < 1:</strong> Lower odds of being in higher category</li>
+                                        <li><strong>Proportional odds:</strong> Same OR for all cumulative comparisons</li>
+                                        <li><strong>Test PO assumption:</strong> Brant test or score tests</li>
+                                        <li><strong>Parallel lines:</strong> Assumption that effects are parallel</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-guide">
+                                    <h5><i class="fas fa-list-check"></i> Step-by-Step Analysis</h5>
+                                    <div class="mb-2"><span class="step-number">1</span>Ensure ordinal outcome is properly ordered</div>
+                                    <div class="mb-2"><span class="step-number">2</span>Test proportional odds assumption</div>
+                                    <div class="mb-2"><span class="step-number">3</span>Fit ordinal logistic model</div>
+                                    <div class="mb-2"><span class="step-number">4</span>Interpret common OR across all thresholds</div>
+                                    <div class="mb-2"><span class="step-number">5</span>Check model fit and discrimination</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4"><i class="fas fa-table"></i> Example Dataset: Disease Severity (n=200)</h5>
+                        <div class="data-table">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr><th>ID</th><th>Age</th><th>Duration</th><th>Severity</th></tr>
+                                </thead>
+                                <tbody id="ordinalTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-chart-bar"></i> Severity Distribution</h5>
+                                <canvas id="ordinalChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-calculator"></i> Model Results</h5>
+                                <div class="bg-light p-3 rounded">
+                                    <p><strong>β(Age):</strong> 0.03, OR=1.03 (p=0.002)</p>
+                                    <p><strong>β(Duration):</strong> 0.15, OR=1.16 (p<0.001)</p>
+                                    <p><strong>Thresholds:</strong></p>
+                                    <p>α₁(Mild|Moderate) = -1.25</p>
+                                    <p>α₂(Moderate|Severe) = 0.85</p>
+                                    <p><strong>Brant Test:</strong> χ²=3.2, p=0.52 (PO holds)</p>
+                                </div>
+
+                                <div class="interactive-question mt-3">
+                                    <h6><i class="fas fa-question-circle"></i> Interactive Question</h6>
+                                    <p>Each year increase in age increases odds of <strong>higher severity by 3%</strong>.</p>
+                                    <p>The <strong>proportional odds assumption holds</strong>, allowing single OR interpretation.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="software-tabs mt-4">
+                            <h5><i class="fas fa-code"></i> Software Implementation</h5>
+                            <ul class="nav nav-tabs" id="softwareTab5" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="r-tab5" data-bs-toggle="tab" data-bs-target="#r5" type="button">R</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="stata-tab5" data-bs-toggle="tab" data-bs-target="#stata5" type="button">Stata</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="spss-tab5" data-bs-toggle="tab" data-bs-target="#spss5" type="button">SPSS</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="softwareTabContent5">
+                                <div class="tab-pane fade show active" id="r5" role="tabpanel">
+                                    <pre><code># Load required package
+library(MASS)
+
+# Load data
+data <- read.csv("ordinal_data.csv")
+data$Severity <- as.factor(data$Severity, ordered=TRUE)
+
+# Fit ordinal logistic model
+model <- polr(Severity ~ Age + Duration, data=data, Hess=TRUE)
+
+# Summary
+summary(model)
+
+# Odds ratios
+exp(coef(model))
+
+# Test proportional odds
+library(brant)
+brant(model)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="stata5" role="tabpanel">
+                                    <pre><code>// Load data
+use ordinal_data.dta
+
+// Fit ordinal logistic model
+ologit severity age duration
+
+// Odds ratios
+ologit, or
+
+// Test parallel lines
+ologit, or score
+
+// Brant test alternative
+brant severity age duration</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="spss5" role="tabpanel">
+                                    <pre><code>/* Import data */
+GET FILE='ordinal_data.sav'.
+
+/* Ordinal logistic regression */
+PLUM severity WITH age duration
+  /CRITERIA=CIN(95) DELTA(0) LCONVERGE(0) MXITER(100) MXSTEP(5) PCONVERGE(1.0E-6) XCONVERGE(0)
+  /LINK=LOGIT
+  /PRINT=FIT PARAMETER SUMMARY.</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poisson Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#poisson">
+                        <strong>6. Poisson Regression</strong> - Count Outcomes
+                    </button>
+                </h2>
+                <div id="poisson" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-hashtag"></i> Poisson Regression: log(λ) = β₀ + β₁X</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="concept-box">
+                                    <h5><i class="fas fa-brain"></i> Concept</h5>
+                                    <p>Poisson regression models count data or rates. It assumes the outcome follows a Poisson distribution and uses a log link function.</p>
+                                    <ul>
+                                        <li><strong>Use when:</strong> Count outcomes, rate data</li>
+                                        <li><strong>Assumption:</strong> Mean equals variance (equidispersion)</li>
+                                        <li><strong>Example:</strong> Hospital admissions, disease cases</li>
+                                    </ul>
+                                </div>
+
+                                <div class="working-principles">
+                                    <h5><i class="fas fa-cogs"></i> Working Principles</h5>
+                                    <div class="key-formula">
+                                        <strong>log(λ) = β₀ + β₁X</strong><br>
+                                        <strong>λ = e^(β₀ + β₁X)</strong>
+                                    </div>
+                                    <ul>
+                                        <li><strong>Incidence Rate Ratio (IRR):</strong> exp(β₁) - multiplicative change in rate</li>
+                                        <li><strong>Log link:</strong> Models rates on logarithmic scale</li>
+                                        <li><strong>Offset term:</strong> For rates with different denominators</li>
+                                        <li><strong>Overdispersion:</strong> Variance > mean indicates problem</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="interpretation-highlight">
+                                    <h5><i class="fas fa-search"></i> Interpretation Guidelines</h5>
+                                    <ul>
+                                        <li><strong>IRR > 1:</strong> Increased rate/count</li>
+                                        <li><strong>IRR < 1:</strong> Decreased rate/count</li>
+                                        <li><strong>IRR = 1:</strong> No association</li>
+                                        <li><strong>Offset interpretation:</strong> Controls for exposure time</li>
+                                        <li><strong>Overdispersion:</strong> Use negative binomial if present</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-guide">
+                                    <h5><i class="fas fa-list-check"></i> Step-by-Step Analysis</h5>
+                                    <div class="mb-2"><span class="step-number">1</span>Check for overdispersion (variance > mean)</div>
+                                    <div class="mb-2"><span class="step-number">2</span>Add offset for rate data</div>
+                                    <div class="mb-2"><span class="step-number">3</span>Fit Poisson model</div>
+                                    <div class="mb-2"><span class="step-number">4</span>Calculate IRR: exp(β)</div>
+                                    <div class="mb-2"><span class="step-number">5</span>Test for overdispersion</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4"><i class="fas fa-table"></i> Example Dataset: Hospital Admissions (n=150)</h5>
+                        <div class="data-table">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr><th>ID</th><th>Age</th><th>Comorbidity</th><th>Admissions</th></tr>
+                                </thead>
+                                <tbody id="poissonTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-chart-scatter"></i> Admissions vs Age</h5>
+                                <canvas id="poissonChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-calculator"></i> Model Results</h5>
+                                <div class="bg-light p-3 rounded">
+                                    <p><strong>β₀ (Intercept):</strong> -1.45</p>
+                                    <p><strong>β₁ (Age):</strong> 0.03, IRR=1.03 (p<0.001)</p>
+                                    <p><strong>β₂ (Comorbidity):</strong> 0.25, IRR=1.28 (p<0.001)</p>
+                                    <p><strong>Deviance:</strong> 145.67 on 147 df</p>
+                                    <p><strong>Overdispersion test:</strong> p=0.48 (No overdispersion)</p>
+                                </div>
+
+                                <div class="interactive-question mt-3">
+                                    <h6><i class="fas fa-question-circle"></i> Interactive Question</h6>
+                                    <p>Each unit increase in comorbidity score increases admission rate by <strong>28%</strong>.</p>
+                                    <p>The model fits well with <strong>no evidence of overdispersion</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="software-tabs mt-4">
+                            <h5><i class="fas fa-code"></i> Software Implementation</h5>
+                            <ul class="nav nav-tabs" id="softwareTab6" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="r-tab6" data-bs-toggle="tab" data-bs-target="#r6" type="button">R</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="stata-tab6" data-bs-toggle="tab" data-bs-target="#stata6" type="button">Stata</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="spss-tab6" data-bs-toggle="tab" data-bs-target="#spss6" type="button">SPSS</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="softwareTabContent6">
+                                <div class="tab-pane fade show active" id="r6" role="tabpanel">
+                                    <pre><code># Load data
+data <- read.csv("poisson_data.csv")
+
+# Fit Poisson model
+model <- glm(Admissions ~ Age + Comorbidity_Score,
+             family=poisson, data=data)
+
+# Summary
+summary(model)
+
+# Incidence rate ratios
+exp(coef(model))
+
+# Test for overdispersion
+library(AER)
+dispersiontest(model)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="stata6" role="tabpanel">
+                                    <pre><code>// Load data
+use poisson_data.dta
+
+// Fit Poisson model
+poisson admissions age comorbidity_score
+
+// Incidence rate ratios
+poisson, irr
+
+// Test overdispersion
+estat gof</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="spss6" role="tabpanel">
+                                    <pre><code>/* Import data */
+GET FILE='poisson_data.sav'.
+
+/* Poisson regression */
+GENLIN admissions BY age comorbidity_score
+  /MODEL age comorbidity_score
+  /LINK LOG
+  /DIST POISSON
+  /PRINT PARAMETER SUMMARY.</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Negative Binomial Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#negativeBinomial">
+                        <strong>7. Negative Binomial Regression</strong> - Overdispersed Counts
+                    </button>
+                </h2>
+                <div id="negativeBinomial" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-chart-area"></i> Negative Binomial Regression: Handling Overdispersion</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="concept-box">
+                                    <h5><i class="fas fa-brain"></i> Concept</h5>
+                                    <p>Negative binomial regression extends Poisson regression to handle overdispersed count data where variance exceeds the mean.</p>
+                                    <ul>
+                                        <li><strong>Use when:</strong> Overdispersed count data</li>
+                                        <li><strong>Extra parameter:</strong> Accounts for unexplained variation</li>
+                                        <li><strong>Example:</strong> Disease outbreaks, accident counts</li>
+                                    </ul>
+                                </div>
+
+                                <div class="working-principles">
+                                    <h5><i class="fas fa-cogs"></i> Working Principles</h5>
+                                    <div class="key-formula">
+                                        <strong>log(λ) = β₀ + β₁X</strong><br>
+                                        <strong>Var(Y) = λ + αλ²</strong>
+                                    </div>
+                                    <ul>
+                                        <li><strong>Dispersion parameter (α):</strong> Extra variation beyond Poisson</li>
+                                        <li><strong>Mean still follows Poisson:</strong> E[Y] = λ</li>
+                                        <li><strong>IRR interpretation:</strong> Same as Poisson regression</li>
+                                        <li><strong>Likelihood ratio test:</strong> Compare vs Poisson</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="interpretation-highlight">
+                                    <h5><i class="fas fa-search"></i> Interpretation Guidelines</h5>
+                                    <ul>
+                                        <li><strong>Same as Poisson:</strong> IRR interpretation unchanged</li>
+                                        <li><strong>α parameter:</strong> Measures overdispersion (α=0 → Poisson)</li>
+                                        <li><strong>Model comparison:</strong> Likelihood ratio test vs Poisson</li>
+                                        <li><strong>Standard errors:</strong> More conservative than Poisson</li>
+                                        <li><strong>Fit assessment:</strong> Check AIC and residual plots</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-guide">
+                                    <h5><i class="fas fa-list-check"></i> Step-by-Step Analysis</h5>
+                                    <div class="mb-2"><span class="step-number">1</span>Confirm overdispersion in Poisson model</div>
+                                    <div class="mb-2"><span class="step-number">2</span>Fit negative binomial model</div>
+                                    <div class="mb-2"><span class="step-number">3</span>Compare models (likelihood ratio test)</div>
+                                    <div class="mb-2"><span class="step-number">4</span>Check dispersion parameter significance</div>
+                                    <div class="mb-2"><span class="step-number">5</span>Interpret IRR as in Poisson regression</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4"><i class="fas fa-table"></i> Example Dataset: Disease Episodes (n=120)</h5>
+                        <div class="data-table">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr><th>ID</th><th>Age</th><th>Exposure</th><th>Episodes</th></tr>
+                                </thead>
+                                <tbody id="negativeBinomialTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-chart-scatter"></i> Episodes vs Age</h5>
+                                <canvas id="negativeBinomialChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-calculator"></i> Model Results</h5>
+                                <div class="bg-light p-3 rounded">
+                                    <p><strong>β₀ (Intercept):</strong> -0.95</p>
+                                    <p><strong>β₁ (Age):</strong> 0.025, IRR=1.03 (p=0.01)</p>
+                                    <p><strong>β₂ (Exposure):</strong> 0.45, IRR=1.57 (p<0.001)</p>
+                                    <p><strong>Dispersion (α):</strong> 0.32 (p<0.001)</p>
+                                    <p><strong>vs Poisson LRT:</strong> χ²=18.5, p<0.001</p>
+                                </div>
+
+                                <div class="interactive-question mt-3">
+                                    <h6><i class="fas fa-question-circle"></i> Interactive Question</h6>
+                                    <p>Exposure increases disease episodes by <strong>57%</strong> after accounting for overdispersion.</p>
+                                    <p>Negative binomial is preferred due to <strong>significant overdispersion</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="software-tabs mt-4">
+                            <h5><i class="fas fa-code"></i> Software Implementation</h5>
+                            <ul class="nav nav-tabs" id="softwareTab7" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="r-tab7" data-bs-toggle="tab" data-bs-target="#r7" type="button">R</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="stata-tab7" data-bs-toggle="tab" data-bs-target="#stata7" type="button">Stata</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="spss-tab7" data-bs-toggle="tab" data-bs-target="#spss7" type="button">SPSS</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="softwareTabContent7">
+                                <div class="tab-pane fade show active" id="r7" role="tabpanel">
+                                    <pre><code># Load required package
+library(MASS)
+
+# Load data
+data <- read.csv("negative_binomial_data.csv")
+
+# Fit negative binomial model
+model <- glm.nb(Episodes ~ Age + Exposure, data=data)
+
+# Summary
+summary(model)
+
+# Compare with Poisson
+poisson_model <- glm(Episodes ~ Age + Exposure,
+                     family=poisson, data=data)
+lrtest(poisson_model, model)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="stata7" role="tabpanel">
+                                    <pre><code>// Load data
+use negative_binomial_data.dta
+
+// Fit negative binomial model
+nbreg episodes age exposure
+
+// Incidence rate ratios
+nbreg, irr
+
+// Test vs Poisson
+nbreg episodes age exposure
+estimates store nb
+poisson episodes age exposure
+estimates store pois
+lrtest pois nb</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="spss7" role="tabpanel">
+                                    <pre><code>/* Import data */
+GET FILE='negative_binomial_data.sav'.
+
+/* Negative binomial regression */
+GENLIN episodes BY age exposure
+  /MODEL age exposure
+  /LINK LOG
+  /DIST NEGBIN
+  /PRINT PARAMETER SUMMARY.</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cox Regression -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cox">
+                        <strong>8. Cox Regression</strong> - Survival Analysis
+                    </button>
+                </h2>
+                <div id="cox" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-clock"></i> Cox Proportional Hazards Regression: Time-to-Event Analysis</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="concept-box">
+                                    <h5><i class="fas fa-brain"></i> Concept</h5>
+                                    <p>Cox regression models the hazard rate of an event occurring. It compares survival experiences between groups while controlling for covariates.</p>
+                                    <ul>
+                                        <li><strong>Use when:</strong> Time-to-event data with censoring</li>
+                                        <li><strong>Semi-parametric:</strong> No distribution assumption for baseline hazard</li>
+                                        <li><strong>Example:</strong> Time to disease recurrence, death</li>
+                                    </ul>
+                                </div>
+
+                                <div class="working-principles">
+                                    <h5><i class="fas fa-cogs"></i> Working Principles</h5>
+                                    <div class="key-formula">
+                                        <strong>h(t|X) = h₀(t) × exp(β₁X₁ + β₂X₂ + ...)</strong>
+                                    </div>
+                                    <ul>
+                                        <li><strong>Hazard Ratio (HR):</strong> exp(β) - relative hazard comparison</li>
+                                        <li><strong>Baseline hazard h₀(t):</strong> Unspecified parametric form</li>
+                                        <li><strong>Proportional hazards:</strong> HR constant over time</li>
+                                        <li><strong>Censoring:</strong> Handles right-censored observations</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="interpretation-highlight">
+                                    <h5><i class="fas fa-search"></i> Interpretation Guidelines</h5>
+                                    <ul>
+                                        <li><strong>HR > 1:</strong> Increased hazard/risk</li>
+                                        <li><strong>HR < 1:</strong> Decreased hazard/risk</li>
+                                        <li><strong>HR = 1:</strong> No difference in hazard</li>
+                                        <li><strong>Proportional hazards:</strong> Check with Schoenfeld residuals</li>
+                                        <li><strong>Censoring:</strong> Does not bias if non-informative</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-guide">
+                                    <h5><i class="fas fa-list-check"></i> Step-by-Step Analysis</h5>
+                                    <div class="mb-2"><span class="step-number">1</span>Ensure time and censoring variables are correct</div>
+                                    <div class="mb-2"><span class="step-number">2</span>Check proportional hazards assumption</div>
+                                    <div class="mb-2"><span class="step-number">3</span>Fit Cox model</div>
+                                    <div class="mb-2"><span class="step-number">4</span>Calculate hazard ratios: exp(β)</div>
+                                    <div class="mb-2"><span class="step-number">5</span>Plot survival curves and check residuals</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4"><i class="fas fa-table"></i> Example Dataset: Cancer Survival (n=120)</h5>
+                        <div class="data-table">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr><th>ID</th><th>Time</th><th>Status</th><th>Age</th><th>Treatment</th></tr>
+                                </thead>
+                                <tbody id="coxTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-chart-line"></i> Kaplan-Meier Survival Curves</h5>
+                                <canvas id="coxChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-calculator"></i> Model Results</h5>
+                                <div class="bg-light p-3 rounded">
+                                    <p><strong>β₁ (Age):</strong> 0.04, HR=1.04 (p=0.001)</p>
+                                    <p><strong>β₂ (Treatment):</strong> -0.85, HR=0.43 (p<0.001)</p>
+                                    <p><strong>Concordance:</strong> 0.71</p>
+                                    <p><strong>Likelihood ratio test:</strong> χ²=18.45 (p<0.001)</p>
+                                    <p><strong>PH test:</strong> p=0.12 (assumption holds)</p>
+                                </div>
+
+                                <div class="interactive-question mt-3">
+                                    <h6><i class="fas fa-question-circle"></i> Interactive Question</h6>
+                                    <p>Treatment reduces hazard of death by <strong>57%</strong> compared to control.</p>
+                                    <p>The <strong>proportional hazards assumption is satisfied</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="software-tabs mt-4">
+                            <h5><i class="fas fa-code"></i> Software Implementation</h5>
+                            <ul class="nav nav-tabs" id="softwareTab8" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="r-tab8" data-bs-toggle="tab" data-bs-target="#r8" type="button">R</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="stata-tab8" data-bs-toggle="tab" data-bs-target="#stata8" type="button">Stata</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="spss-tab8" data-bs-toggle="tab" data-bs-target="#spss8" type="button">SPSS</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="softwareTabContent8">
+                                <div class="tab-pane fade show active" id="r8" role="tabpanel">
+                                    <pre><code># Load survival package
+library(survival)
+
+# Load data
+data <- read.csv("cox_data.csv")
+
+# Fit Cox model
+model <- coxph(Surv(Time, Status) ~ Age + Treatment, data=data)
+
+# Summary
+summary(model)
+
+# Check proportional hazards
+cox.zph(model)
+
+# Plot survival curves
+plot(survfit(model))</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="stata8" role="tabpanel">
+                                    <pre><code>// Load data
+use cox_data.dta
+
+// Fit Cox model
+stset time, failure(status)
+stcox age treatment
+
+// Hazard ratios
+stcox, hr
+
+// Test proportional hazards
+stcox, ph
+
+// Plot survival curves
+sts graph, by(treatment)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="spss8" role="tabpanel">
+                                    <pre><code>/* Import data */
+GET FILE='cox_data.sav'.
+
+/* Cox regression */
+COXREG time
+  /STATUS=status(1)
+  /STRATA=group
+  /METHOD=ENTER age treatment
+  /PRINT=CI(95).</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mixed Models -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mixed">
+                        <strong>9. Mixed Models</strong> - Longitudinal/Clustered Data
+                    </button>
+                </h2>
+                <div id="mixed" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-network-wired"></i> Mixed Effects Models: Accounting for Correlation</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="concept-box">
+                                    <h5><i class="fas fa-brain"></i> Concept</h5>
+                                    <p>Mixed models (also called multilevel or hierarchical models) account for correlation within clustered data by including random effects.</p>
+                                    <ul>
+                                        <li><strong>Use when:</strong> Repeated measures, clustered data</li>
+                                        <li><strong>Random effects:</strong> Account for grouping structure</li>
+                                        <li><strong>Example:</strong> Longitudinal BMI, school performance</li>
+                                    </ul>
+                                </div>
+
+                                <div class="working-principles">
+                                    <h5><i class="fas fa-cogs"></i> Working Principles</h5>
+                                    <div class="key-formula">
+                                        <strong>Y_ij = β₀ + β₁X_ij + b_{0j} + ε_ij</strong>
+                                    </div>
+                                    <ul>
+                                        <li><strong>Fixed effects (β):</strong> Population-level effects</li>
+                                        <li><strong>Random effects (b):</strong> Group-specific deviations</li>
+                                        <li><strong>Intra-class correlation:</strong> Within-group correlation</li>
+                                        <li><strong>BLUP:</strong> Best linear unbiased predictions</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="interpretation-highlight">
+                                    <h5><i class="fas fa-search"></i> Interpretation Guidelines</h5>
+                                    <ul>
+                                        <li><strong>Fixed effects:</strong> Same as standard regression</li>
+                                        <li><strong>Random effects:</strong> Variance components</li>
+                                        <li><strong>ICC:</strong> Proportion of variance at group level</li>
+                                        <li><strong>BLUP:</strong> Shrunken group estimates</li>
+                                        <li><strong>Model fit:</strong> AIC, BIC for comparison</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-guide">
+                                    <h5><i class="fas fa-list-check"></i> Step-by-Step Analysis</h5>
+                                    <div class="mb-2"><span class="step-number">1</span>Identify clustering/grouping variable</div>
+                                    <div class="mb-2"><span class="step-number">2</span>Specify random effects structure</div>
+                                    <div class="mb-2"><span class="step-number">3</span>Fit mixed model</div>
+                                    <div class="mb-2"><span class="step-number">4</span>Check variance components</div>
+                                    <div class="mb-2"><span class="step-number">5</span>Interpret fixed effects and ICC</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4"><i class="fas fa-table"></i> Example Dataset: BMI Trajectories (n=6 observations)</h5>
+                        <div class="data-table">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr><th>Subject</th><th>Time</th><th>BMI</th><th>Intervention</th></tr>
+                                </thead>
+                                <tbody id="mixedTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-chart-line"></i> BMI Trajectories by Subject</h5>
+                                <canvas id="mixedChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-calculator"></i> Model Results</h5>
+                                <div class="bg-light p-3 rounded">
+                                    <p><strong>Fixed Effects:</strong></p>
+                                    <p>β₀ (Intercept) = 24.5 (p<0.001)</p>
+                                    <p>β₁ (Time) = 0.3 (p<0.001)</p>
+                                    <p>β₂ (Intervention) = -1.8 (p<0.001)</p>
+                                    <p><strong>Random Effects:</strong></p>
+                                    <p>Subject intercept σ² = 2.1</p>
+                                    <p>Residual σ² = 1.5</p>
+                                    <p><strong>ICC:</strong> 0.58 (58% within-subject correlation)</p>
+                                </div>
+
+                                <div class="interactive-question mt-3">
+                                    <h6><i class="fas fa-question-circle"></i> Interactive Question</h6>
+                                    <p>Intervention reduces BMI by <strong>1.8 units</strong> on average across subjects.</p>
+                                    <p><strong>58% of BMI variation</strong> is due to between-subject differences.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="software-tabs mt-4">
+                            <h5><i class="fas fa-code"></i> Software Implementation</h5>
+                            <ul class="nav nav-tabs" id="softwareTab9" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="r-tab9" data-bs-toggle="tab" data-bs-target="#r9" type="button">R</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="stata-tab9" data-bs-toggle="tab" data-bs-target="#stata9" type="button">Stata</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="spss-tab9" data-bs-toggle="tab" data-bs-target="#spss9" type="button">SPSS</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="softwareTabContent9">
+                                <div class="tab-pane fade show active" id="r9" role="tabpanel">
+                                    <pre><code># Load lme4 package
+library(lme4)
+
+# Load data
+data <- read.csv("mixed_models_data.csv")
+
+# Fit mixed model
+model <- lmer(BMI ~ Time + Intervention + (1|Subject), data=data)
+
+# Summary
+summary(model)
+
+# Calculate ICC
+var_subject <- as.numeric(VarCorr(model)$Subject)
+var_residual <- sigma(model)^2
+icc <- var_subject / (var_subject + var_residual)
+
+# Plot subject trajectories
+library(ggplot2)
+ggplot(data, aes(x=Time, y=BMI, group=Subject)) + geom_line()</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="stata9" role="tabpanel">
+                                    <pre><code>// Load data
+use mixed_models_data.dta
+
+// Fit mixed model
+mixed bmi time intervention || subject:
+
+// Display results
+mixed
+
+// Calculate ICC
+predict re*, reffects
+sum re1
+local var_subject = r(Var)
+mixed
+local var_residual = e(sigma_e)^2
+display `var_subject' / (`var_subject' + `var_residual')</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="spss9" role="tabpanel">
+                                    <pre><code>/* Import data */
+GET FILE='mixed_models_data.sav'.
+
+/* Mixed model */
+MIXED bmi BY time intervention
+  /FIXED=time intervention
+  /RANDOM=INTERCEPT | SUBJECT(subject)
+  /PRINT=SOLUTION TESTCOV.</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GEE -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#gee">
+                        <strong>10. Generalized Estimating Equations (GEE)</strong> - Population-Averaged Models
+                    </button>
+                </h2>
+                <div id="gee" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-users"></i> GEE: Population-Averaged Effects for Clustered Data</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="concept-box">
+                                    <h5><i class="fas fa-brain"></i> Concept</h5>
+                                    <p>GEE extends generalized linear models to handle clustered/longitudinal data by accounting for within-cluster correlation.</p>
+                                    <ul>
+                                        <li><strong>Use when:</strong> Clustered binary/count outcomes</li>
+                                        <li><strong>Population-averaged:</strong> Marginal effects across population</li>
+                                        <li><strong>Example:</strong> Dental caries in children, hospital readmissions</li>
+                                    </ul>
+                                </div>
+
+                                <div class="working-principles">
+                                    <h5><i class="fas fa-cogs"></i> Working Principles</h5>
+                                    <div class="key-formula">
+                                        <strong>E[Y_ij] = g^{-1}(β₀ + β₁X_ij)</strong><br>
+                                        <strong>Cor(Y_ij, Y_ik) = ρ</strong>
+                                    </div>
+                                    <ul>
+                                        <li><strong>Working correlation:</strong> Assumed within-cluster correlation structure</li>
+                                        <li><strong>Robust standard errors:</strong> Account for correlation misspecification</li>
+                                        <li><strong>Population-averaged OR:</strong> Average effect across clusters</li>
+                                        <li><strong>Exchangeable correlation:</strong> Common for GEE</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="interpretation-highlight">
+                                    <h5><i class="fas fa-search"></i> Interpretation Guidelines</h5>
+                                    <ul>
+                                        <li><strong>Population-averaged:</strong> Effect averaged across population</li>
+                                        <li><strong>vs Subject-specific:</strong> Different from mixed models</li>
+                                        <li><strong>Robust SE:</strong> Conservative but valid</li>
+                                        <li><strong>QIC:</strong> Quasi-likelihood information criterion</li>
+                                        <li><strong>Correlation structure:</strong> Choose based on data structure</li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-guide">
+                                    <h5><i class="fas fa-list-check"></i> Step-by-Step Analysis</h5>
+                                    <div class="mb-2"><span class="step-number">1</span>Identify clustering variable</div>
+                                    <div class="mb-2"><span class="step-number">2</span>Choose working correlation structure</div>
+                                    <div class="mb-2"><span class="step-number">3</span>Specify appropriate link function</div>
+                                    <div class="mb-2"><span class="step-number">4</span>Fit GEE model</div>
+                                    <div class="mb-2"><span class="step-number">5</span>Interpret population-averaged effects</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4"><i class="fas fa-table"></i> Example Dataset: Dental Caries Study (n=6 observations)</h5>
+                        <div class="data-table">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr><th>Child</th><th>Time</th><th>Caries</th><th>Fluoride</th></tr>
+                                </thead>
+                                <tbody id="geeTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-chart-line"></i> Caries Over Time by Fluoride Exposure</h5>
+                                <canvas id="geeChart"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-calculator"></i> Model Results</h5>
+                                <div class="bg-light p-3 rounded">
+                                    <p><strong>β₀ (Intercept):</strong> -1.25</p>
+                                    <p><strong>β₁ (Time):</strong> 0.15, OR=1.16 (p=0.02)</p>
+                                    <p><strong>β₂ (Fluoride):</strong> -0.85, OR=0.43 (p<0.001)</p>
+                                    <p><strong>Working correlation:</strong> Exchangeable</p>
+                                    <p><strong>Scale parameter:</strong> 1.0 (no overdispersion)</p>
+                                    <p><strong>QIC:</strong> 245.67</p>
+                                </div>
+
+                                <div class="interactive-question mt-3">
+                                    <h6><i class="fas fa-question-circle"></i> Interactive Question</h6>
+                                    <p>Fluoride exposure reduces population-averaged odds of caries by <strong>57%</strong>.</p>
+                                    <p>This represents the <strong>average effect across all children</strong> in the population.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="software-tabs mt-4">
+                            <h5><i class="fas fa-code"></i> Software Implementation</h5>
+                            <ul class="nav nav-tabs" id="softwareTab10" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="r-tab10" data-bs-toggle="tab" data-bs-target="#r10" type="button">R</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="stata-tab10" data-bs-toggle="tab" data-bs-target="#stata10" type="button">Stata</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="spss-tab10" data-bs-toggle="tab" data-bs-target="#spss10" type="button">SPSS</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="softwareTabContent10">
+                                <div class="tab-pane fade show active" id="r10" role="tabpanel">
+                                    <pre><code># Load geepack package
+library(geepack)
+
+# Load data
+data <- read.csv("gee_data.csv")
+
+# Fit GEE model
+model <- geeglm(Caries ~ Time + Fluoride, id=Child,
+                family=binomial, corstr="exchangeable", data=data)
+
+# Summary
+summary(model)
+
+# Odds ratios
+exp(coef(model))</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="stata10" role="tabpanel">
+                                    <pre><code>// Load data
+use gee_data.dta
+
+// Fit GEE model
+xtgee caries time fluoride, family(binomial) link(logit) corr(exchangeable) i(child)
+
+// Odds ratios
+xtgee, eform
+
+// Model diagnostics
+xtgee, predict(mu)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="spss10" role="tabpanel">
+                                    <pre><code>/* Import data */
+GET FILE='gee_data.sav'.
+
+/* GEE analysis */
+GENLIN caries BY time fluoride
+  /MODEL time fluoride
+  /REPEATED SUBJECT(child) WITHINSUBJECT(time) CORRTYPE(EXCHANGEABLE)
+  /PRINT PARAMETER SUMMARY.</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Selection Guide -->
+            <div class="accordion-item method-section">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#modelSelection">
+                        <strong>Model Selection Guide</strong> - Choosing the Right Regression Method
+                    </button>
+                </h2>
+                <div id="modelSelection" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <div class="method-header">
+                            <h4><i class="fas fa-compass"></i> Regression Method Selection Framework</h4>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-8">
+                                <h5><i class="fas fa-sitemap"></i> Decision Tree for Regression Method Selection</h5>
+                                <div class="bg-light p-4 rounded">
+                                    <div class="text-center mb-3"><strong>Start: What is your outcome variable?</strong></div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="border p-3 mb-3">
+                                                <strong>Continuous</strong><br>
+                                                → Simple/Multiple Linear Regression<br>
+                                                → If clustered: Mixed Models
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="border p-3 mb-3">
+                                                <strong>Binary (0/1)</strong><br>
+                                                → Logistic Regression<br>
+                                                → If clustered: GEE or Mixed Models
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="border p-3 mb-3">
+                                                <strong>Count (0,1,2,...)</strong><br>
+                                                → Poisson Regression<br>
+                                                → If overdispersed: Negative Binomial<br>
+                                                → If clustered: GEE
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="border p-3 mb-3">
+                                                <strong>Ordinal (Mild/Mod/Severe)</strong><br>
+                                                → Ordinal Logistic Regression<br>
+                                                → If proportional odds violated: Multinomial
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="border p-3 mb-3">
+                                                <strong>Nominal (>2 unordered)</strong><br>
+                                                → Multinomial Logistic Regression
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="border p-3 mb-3">
+                                                <strong>Time-to-Event</strong><br>
+                                                → Cox Regression<br>
+                                                → If parametric: Exponential/Weibull
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="border p-3 mb-3">
+                                                <strong>Longitudinal/Clustered</strong><br>
+                                                → Mixed Models (subject-specific)<br>
+                                                → GEE (population-averaged)
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <h5><i class="fas fa-key"></i></h5>
+                                <div class="alert alert-info">
+                                    <h6><strong>Key Considerations:</strong></h6>
+                                    <ul class="mb-0">
+                                        <li>Check data structure first</li>
+                                        <li>Verify assumptions</li>
+                                        <li>Consider clinical relevance</li>
+                                        <li>Choose simplest appropriate model</li>
+                                        <li>Validate with diagnostics</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="alert alert-success text-center">
+                    <h5><i class="fas fa-graduation-cap"></i> Congratulations!</h5>
+                    <p>You have completed the comprehensive Regression Methods Teaching Learning Material.</p>
+                    <p><strong>Next Steps:</strong> Practice with real datasets, explore advanced topics, and apply these methods in your research.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript for Interactive Charts and Tables -->
+    <script>
+        // Simple Linear Regression Data
+        const simpleLinearData = [
+            { id: 1, age: 25, bp: 120 },
+            { id: 2, age: 30, bp: 125 },
+            { id: 3, age: 35, bp: 130 },
+            { id: 4, age: 40, bp: 135 },
+            { id: 5, age: 45, bp: 140 },
+            { id: 6, age: 50, bp: 145 },
+            { id: 7, age: 55, bp: 150 },
+            { id: 8, age: 60, bp: 155 }
+        ];
+
+        // Multiple Linear Regression Data
+        const multipleLinearData = [
+            { id: 1, age: 25, gender: 'Male', exercise: 3, bmi: 22.5 },
+            { id: 2, age: 30, gender: 'Female', exercise: 2, bmi: 24.1 },
+            { id: 3, age: 35, gender: 'Male', exercise: 4, bmi: 23.8 },
+            { id: 4, age: 40, gender: 'Female', exercise: 1, bmi: 26.2 },
+            { id: 5, age: 45, gender: 'Male', exercise: 3, bmi: 25.9 },
+            { id: 6, age: 50, gender: 'Female', exercise: 2, bmi: 27.3 }
+        ];
+
+        // Logistic Regression Data
+        const logisticData = [
+            { id: 1, age: 45, smoking: 1, cholesterol: 220, heart_disease: 1 },
+            { id: 2, age: 50, smoking: 0, cholesterol: 180, heart_disease: 0 },
+            { id: 3, age: 55, smoking: 1, cholesterol: 250, heart_disease: 1 },
+            { id: 4, age: 40, smoking: 0, cholesterol: 190, heart_disease: 0 },
+            { id: 5, age: 60, smoking: 1, cholesterol: 280, heart_disease: 1 },
+            { id: 6, age: 35, smoking: 0, cholesterol: 170, heart_disease: 0 }
+        ];
+
+        // Multinomial Data
+        const multinomialData = [
+            { id: 1, age: 35, treatment: 1, response: 'Good' },
+            { id: 2, age: 42, treatment: 0, response: 'Fair' },
+            { id: 3, age: 38, treatment: 1, response: 'Poor' },
+            { id: 4, age: 45, treatment: 0, response: 'Good' },
+            { id: 5, age: 50, treatment: 1, response: 'Fair' },
+            { id: 6, age: 33, treatment: 0, response: 'Good' }
+        ];
+
+        // Ordinal Data
+        const ordinalData = [
+            { id: 1, age: 35, duration: 2, severity: 'Mild' },
+            { id: 2, age: 42, duration: 5, severity: 'Moderate' },
+            { id: 3, age: 38, duration: 3, severity: 'Mild' },
+            { id: 4, age: 45, duration: 7, severity: 'Severe' },
+            { id: 5, age: 50, duration: 4, severity: 'Moderate' },
+            { id: 6, age: 33, duration: 1, severity: 'Mild' }
+        ];
+
+        // Poisson Data
+        const poissonData = [
+            { id: 1, age: 35, comorbidity: 2, admissions: 1 },
+            { id: 2, age: 42, comorbidity: 3, admissions: 2 },
+            { id: 3, age: 38, comorbidity: 1, admissions: 0 },
+            { id: 4, age: 45, comorbidity: 4, admissions: 3 },
+            { id: 5, age: 50, comorbidity: 2, admissions: 1 },
+            { id: 6, age: 33, comorbidity: 1, admissions: 0 }
+        ];
+
+        // Negative Binomial Data
+        const negativeBinomialData = [
+            { id: 1, age: 35, exposure: 1, episodes: 2 },
+            { id: 2, age: 42, exposure: 0, episodes: 1 },
+            { id: 3, age: 38, exposure: 1, episodes: 4 },
+            { id: 4, age: 45, exposure: 0, episodes: 0 },
+            { id: 5, age: 50, exposure: 1, episodes: 3 },
+            { id: 6, age: 33, exposure: 0, episodes: 1 }
+        ];
+
+        // Cox Data
+        const coxData = [
+            { id: 1, time: 24, status: 1, age: 55, treatment: 1 },
+            { id: 2, time: 18, status: 1, age: 60, treatment: 0 },
+            { id: 3, time: 36, status: 0, age: 50, treatment: 1 },
+            { id: 4, time: 12, status: 1, age: 65, treatment: 0 },
+            { id: 5, time: 30, status: 0, age: 45, treatment: 1 },
+            { id: 6, time: 20, status: 1, age: 58, treatment: 0 }
+        ];
+
+        // Mixed Models Data
+        const mixedModelsData = [
+            { subject: 1, time: 0, bmi: 25.2, intervention: 0 },
+            { subject: 1, time: 3, bmi: 24.8, intervention: 1 },
+            { subject: 1, time: 6, bmi: 24.1, intervention: 1 },
+            { subject: 2, time: 0, bmi: 26.1, intervention: 0 },
+            { subject: 2, time: 3, bmi: 25.9, intervention: 1 },
+            { subject: 2, time: 6, bmi: 25.3, intervention: 1 }
+        ];
+
+        // GEE Data
+        const geeData = [
+            { child: 1, time: 0, caries: 0, fluoride: 0 },
+            { child: 1, time: 6, caries: 1, fluoride: 1 },
+            { child: 1, time: 12, caries: 0, fluoride: 1 },
+            { child: 2, time: 0, caries: 1, fluoride: 0 },
+            { child: 2, time: 6, caries: 1, fluoride: 1 },
+            { child: 2, time: 12, caries: 1, fluoride: 1 }
+        ];
+
+        // Function to populate tables
+        function populateTable(tableId, data, columns) {
+            const tbody = document.getElementById(tableId);
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                columns.forEach(col => {
+                    const td = document.createElement('td');
+                    td.textContent = row[col];
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Populate all tables
+        populateTable('simpleLinearTable', simpleLinearData, ['id', 'age', 'bp']);
+        populateTable('multipleLinearTable', multipleLinearData, ['id', 'age', 'gender', 'exercise', 'bmi']);
+        populateTable('logisticTable', logisticData, ['id', 'age', 'smoking', 'cholesterol', 'heart_disease']);
+        populateTable('multinomialTable', multinomialData, ['id', 'age', 'treatment', 'response']);
+        populateTable('ordinalTable', ordinalData, ['id', 'age', 'duration', 'severity']);
+        populateTable('poissonTable', poissonData, ['id', 'age', 'comorbidity', 'admissions']);
+        populateTable('negativeBinomialTable', negativeBinomialData, ['id', 'age', 'exposure', 'episodes']);
+        populateTable('coxTable', coxData, ['id', 'time', 'status', 'age', 'treatment']);
+        populateTable('mixedTable', mixedModelsData, ['subject', 'time', 'bmi', 'intervention']);
+        populateTable('geeTable', geeData, ['child', 'time', 'caries', 'fluoride']);
+
+        // Create charts
+        function createScatterChart(canvasId, data, xKey, yKey, title) {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+
+            // Calculate linear regression line
+            const n = data.length;
+            const sumX = data.reduce((sum, d) => sum + d[xKey], 0);
+            const sumY = data.reduce((sum, d) => sum + d[yKey], 0);
+            const sumXY = data.reduce((sum, d) => sum + d[xKey] * d[yKey], 0);
+            const sumXX = data.reduce((sum, d) => sum + d[xKey] * d[xKey], 0);
+
+            const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+            const intercept = (sumY - slope * sumX) / n;
+
+            const minX = Math.min(...data.map(d => d[xKey]));
+            const maxX = Math.max(...data.map(d => d[xKey]));
+            const lineData = [
+                { x: minX, y: slope * minX + intercept },
+                { x: maxX, y: slope * maxX + intercept }
+            ];
+
+            const chartData = {
+                datasets: [{
+                    label: 'Data Points',
+                    data: data.map(d => ({ x: d[xKey], y: d[yKey] })),
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'Regression Line',
+                    data: lineData,
+                    type: 'line',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    borderWidth: 2,
+                    fill: false,
+                    pointRadius: 0
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'scatter',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: title
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: xKey.charAt(0).toUpperCase() + xKey.slice(1)
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: yKey.charAt(0).toUpperCase() + yKey.slice(1)
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createBarChart(canvasId, data, categoryKey, title) {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            const categories = [...new Set(data.map(d => d[categoryKey]))];
+            const counts = categories.map(cat => data.filter(d => d[categoryKey] === cat).length);
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: categories,
+                    datasets: [{
+                        label: title,
+                        data: counts,
+                        backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: title
+                        }
+                    }
+                }
+            });
+        }
+
+        function createLineChart(canvasId, data, xKey, yKey, groupKey, title) {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            const groups = [...new Set(data.map(d => d[groupKey]))];
+            const datasets = groups.map((group, index) => {
+                const groupData = data.filter(d => d[groupKey] === group)
+                    .sort((a, b) => a[xKey] - b[xKey]); // Sort by xKey for proper line drawing
+                return {
+                    label: `${groupKey.charAt(0).toUpperCase() + groupKey.slice(1)} ${group}`,
+                    data: groupData.map(d => ({ x: d[xKey], y: d[yKey] })),
+                    borderColor: `hsl(${index * 360 / groups.length}, 70%, 50%)`,
+                    backgroundColor: `hsl(${index * 360 / groups.length}, 70%, 50%, 0.1)`,
+                    borderWidth: 3,
+                    fill: false,
+                    pointRadius: 5,
+                    pointBackgroundColor: `hsl(${index * 360 / groups.length}, 70%, 50%)`,
+                    tension: 0 // Straight lines between points
+                };
+            });
+
+            new Chart(ctx, {
+                type: 'line',
+                data: { datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    aspectRatio: 1.5,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: title,
+                            font: {
+                                size: 16,
+                                weight: 'bold'
+                            }
+                        },
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            title: {
+                                display: true,
+                                text: xKey.charAt(0).toUpperCase() + xKey.slice(1),
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            title: {
+                                display: true,
+                                text: yKey.charAt(0).toUpperCase() + yKey.slice(1),
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Create all charts
+        createScatterChart('simpleLinearChart', simpleLinearData, 'age', 'bp', 'Age vs Blood Pressure');
+        createScatterChart('poissonChart', poissonData, 'age', 'admissions', 'Age vs Hospital Admissions');
+        createScatterChart('negativeBinomialChart', negativeBinomialData, 'age', 'episodes', 'Age vs Disease Episodes');
+        createBarChart('multinomialChart', multinomialData, 'response', 'Treatment Response Distribution');
+        createBarChart('ordinalChart', ordinalData, 'severity', 'Disease Severity Distribution');
+        createLineChart('mixedChart', mixedModelsData, 'time', 'bmi', 'subject', 'BMI Trajectories by Subject');
+        createLineChart('geeChart', geeData, 'time', 'caries', 'child', 'Caries Over Time by Child');
+
+        // Create multiple linear regression chart (BMI vs Age by Gender)
+        const multipleLinearCtx = document.getElementById('multipleLinearChart').getContext('2d');
+        const maleData = multipleLinearData.filter(d => d.gender === 'Male');
+        const femaleData = multipleLinearData.filter(d => d.gender === 'Female');
+
+        // Calculate regression lines for each gender
+        function calculateRegressionLine(data) {
+            const n = data.length;
+            const sumX = data.reduce((sum, d) => sum + d.age, 0);
+            const sumY = data.reduce((sum, d) => sum + d.bmi, 0);
+            const sumXY = data.reduce((sum, d) => sum + d.age * d.bmi, 0);
+            const sumXX = data.reduce((sum, d) => sum + d.age * d.age, 0);
+
+            const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+            const intercept = (sumY - slope * sumX) / n;
+
+            const minX = Math.min(...data.map(d => d.age));
+            const maxX = Math.max(...data.map(d => d.age));
+
+            return [
+                { x: minX, y: slope * minX + intercept },
+                { x: maxX, y: slope * maxX + intercept }
+            ];
+        }
+
+        const maleRegressionLine = calculateRegressionLine(maleData);
+        const femaleRegressionLine = calculateRegressionLine(femaleData);
+
+        new Chart(multipleLinearCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Male Data Points',
+                    data: maleData.map(d => ({ x: d.age, y: d.bmi })),
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 2,
+                    pointRadius: 6
+                }, {
+                    label: 'Female Data Points',
+                    data: femaleData.map(d => ({ x: d.age, y: d.bmi })),
+                    backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 2,
+                    pointRadius: 6
+                }, {
+                    label: 'Male Regression Line',
+                    data: maleRegressionLine,
+                    type: 'line',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                    borderWidth: 3,
+                    fill: false,
+                    pointRadius: 0,
+                    tension: 0
+                }, {
+                    label: 'Female Regression Line',
+                    data: femaleRegressionLine,
+                    type: 'line',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    borderWidth: 3,
+                    fill: false,
+                    pointRadius: 0,
+                    tension: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'BMI vs Age by Gender (Multiple Linear Regression)',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Age (years)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'BMI',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Create logistic curve
+        const logisticCtx = document.getElementById('logisticChart').getContext('2d');
+        const logisticX = [];
+        const logisticY = [];
+        for (let x = 20; x <= 80; x += 1) {
+            const prob = 1 / (1 + Math.exp(-(0.05 * (x - 50))));
+            logisticX.push(x);
+            logisticY.push(prob);
+        }
+
+        new Chart(logisticCtx, {
+            type: 'line',
+            data: {
+                labels: logisticX,
+                datasets: [{
+                    label: 'Probability of Heart Disease',
+                    data: logisticY,
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Logistic Regression: Probability Curve'
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Age'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Probability'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Create Kaplan-Meier style chart for Cox
+        function calculateKaplanMeier(data) {
+            // Sort by time
+            const sorted = [...data].sort((a, b) => a.time - b.time);
+            const kmData = [{ x: 0, y: 1 }]; // Start at time 0 with survival = 1
+
+            let atRisk = sorted.length;
+            let survival = 1;
+
+            for (let i = 0; i < sorted.length; i++) {
+                const currentTime = sorted[i].time;
+                let events = 0;
+                let censored = 0;
+
+                // Count events and censored at this time
+                while (i < sorted.length && sorted[i].time === currentTime) {
+                    if (sorted[i].status === 1) {
+                        events++;
+                    } else {
+                        censored++;
+                    }
+                    i++;
+                }
+                i--; // Adjust for the while loop increment
+
+                if (events > 0) {
+                    survival *= (atRisk - events) / atRisk;
+                    kmData.push({ x: currentTime, y: survival });
+                }
+
+                atRisk -= (events + censored);
+            }
+
+            return kmData;
+        }
+
+        const coxCtx = document.getElementById('coxChart').getContext('2d');
+        const treatmentData = coxData.filter(d => d.treatment === 1);
+        const controlData = coxData.filter(d => d.treatment === 0);
+
+        // Create simple survival curves for demonstration
+        const treatmentKM = [
+            { x: 0, y: 1 },
+            { x: 12, y: 0.9 },
+            { x: 18, y: 0.8 },
+            { x: 24, y: 0.7 },
+            { x: 30, y: 0.7 },
+            { x: 36, y: 0.7 }
+        ];
+
+        const controlKM = [
+            { x: 0, y: 1 },
+            { x: 12, y: 0.85 },
+            { x: 18, y: 0.7 },
+            { x: 20, y: 0.6 },
+            { x: 24, y: 0.5 },
+            { x: 30, y: 0.4 },
+            { x: 36, y: 0.4 }
+        ];
+
+        new Chart(coxCtx, {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Treatment Group',
+                    data: treatmentKM,
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                    fill: false,
+                    stepped: true,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointBackgroundColor: 'rgba(54, 162, 235, 1)'
+                }, {
+                    label: 'Control Group',
+                    data: controlKM,
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    fill: false,
+                    stepped: true,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointBackgroundColor: 'rgba(255, 99, 132, 1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                aspectRatio: 2.5,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Kaplan-Meier Survival Curves',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    x: {
+                        type: 'linear',
+                        position: 'bottom',
+                        title: {
+                            display: true,
+                            text: 'Time (months)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        min: 0,
+                        max: 40
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Survival Probability',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        min: 0,
+                        max: 1,
+                        ticks: {
+                            stepSize: 0.2
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
